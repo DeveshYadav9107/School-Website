@@ -297,6 +297,15 @@ export const AGA_DATA = {
 
   gallery: [
     {
+      id: "gal-0",
+      title: "RMS World School — Main Assembly & Welcome Stage",
+      category: "academics",
+      categoryLabel: "Campus Flagship",
+      caption: "Our signature assembly & cultural hall at 11th Milestone, Rewari-Shahjahanpur Road, Sulkha welcoming Nursery to Grade XII scholars across all streams.",
+      src: "/images/rms-campus-stage.jpg",
+      thumb: "/images/rms-campus-stage.jpg"
+    },
+    {
       id: "gal-1",
       title: "Smart Interactive Digital Classrooms",
       category: "academics",
