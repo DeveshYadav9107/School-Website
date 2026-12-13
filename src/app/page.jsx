@@ -228,16 +228,16 @@ export default function Home() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
                     {
-                      name: 'Dr. Meera Krishnan',
-                      role: 'Principal & Academic Director',
-                      qual: 'Ph.D. Education, 26+ Years Experience',
-                      img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+                      name: 'School Head & Director',
+                      role: 'Vision & School Leadership',
+                      qual: 'Honoured at Bharat Shiksha Ratan Samman by Sh. Nitin Gadkari',
+                      img: '/images/rms-head-gadkari.jpg',
                     },
                     {
-                      name: 'Prof. Harish Vardhan',
-                      role: 'Chairman, Advisory Council',
-                      qual: 'Former Dean, Faculty of Education',
-                      img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
+                      name: 'Dr. Meera Krishnan',
+                      role: 'Principal (Academics)',
+                      qual: 'Ph.D. Education, 26+ Years Experience',
+                      img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
                     },
                     {
                       name: 'Mrs. Shweta Banerjee',
@@ -253,11 +253,11 @@ export default function Home() {
                     },
                   ].map((leader, idx) => (
                     <RevealOnScroll key={leader.name} delay={idx * 75} variant="fade-up">
-                      <div className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm text-center p-4 card-glow">
+                      <div className="h-full bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm text-center p-4 card-glow">
                         <img
                           src={leader.img}
                           alt={leader.name}
-                          className="w-32 h-32 rounded-full object-cover mx-auto mb-3 border-2 border-gold-400"
+                          className="w-36 h-36 rounded-2xl object-cover mx-auto mb-3 border-2 border-gold-400 shadow-sm"
                         />
                         <h3 className="text-base font-bold text-navy-800 font-heading">{leader.name}</h3>
                         <p className="text-xs text-gold-600 font-semibold">{leader.role}</p>

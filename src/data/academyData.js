@@ -306,6 +306,15 @@ export const AGA_DATA = {
       thumb: "/images/rms-campus-stage.jpg"
     },
     {
+      id: "gal-honour",
+      title: "Bharat Shiksha Ratan Samman with Sh. Nitin Gadkari",
+      category: "cultural",
+      categoryLabel: "Honours & Awards",
+      caption: "School Head & Director of RMS World School receiving the prestigious Bharat Shiksha Ratan Samman from Hon'ble Union Minister Sh. Nitin Gadkari.",
+      src: "/images/rms-head-gadkari.jpg",
+      thumb: "/images/rms-head-gadkari.jpg"
+    },
+    {
       id: "gal-1",
       title: "Smart Interactive Digital Classrooms",
       category: "academics",
