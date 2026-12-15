@@ -1,33 +1,107 @@
 /**
- * RMS World School - Data Store (Pure JavaScript)
+ * RMS Group of Institutions - Data Store (Pure JavaScript)
  */
 
 export const AGA_DATA = {
   school: {
-    name: "RMS World School",
-    shortName: "RMS World School",
-    tagline: "Nurturing Curiosity, Shaping Character",
-    affiliationNo: "CBSE Norms & Curriculum",
-    schoolCode: "RMS-SULKHA-HR",
-    established: "1998",
-    board: "CBSE Norms & Curriculum",
+    groupName: "RMS Group of Institutions",
+    name: "RMS Group of Institutions",
+    worldSchoolName: "RMS World School",
+    publicSchoolName: "RMS Public School",
+    tagline: "We prepare students for life, not just for tests.",
+    uspHindi: "अब स्कूल और कोचिंग एक ही फीस में",
+    uspEnglish: "School + Coaching in a Single Fee",
+    affiliationNo: "530672",
+    schoolCode: "530672",
+    board: "CBSE Affiliated (Affiliation No. 530672)",
     phone: "+91 9728035202",
     phoneAlt: "+91 7988720175",
     email: "admissions@rmsworldschool.edu.in",
     infoEmail: "info@rmsworldschool.edu.in",
-    address: "11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana)",
-    principal: "Dr. Meera Krishnan, Ph.D. (Education), M.Sc. (Physics), Gold Medalist",
-    vicePrincipal: "Mrs. Shweta Banerjee, M.A., B.Ed., 22+ Years in CBSE Leadership",
-    campusArea: "18.2 Acres Lush Green Smart Campus"
+    address: "11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (Haryana)",
+    dharuheraAddress: "Hari Nagar, Dharuhera (Haryana)",
+    rewariSec4Address: "Sector 4, Rewari (Haryana)",
+    principal: "Mr. Surender Singh (Principal / Director, RMS Group of Schools)",
+    transportHighlight: "GPS Bus Facility Available on All Routes",
   },
+
+  campuses: [
+    {
+      id: "little-blossom",
+      name: "RMS Little Blossom School",
+      location: "Sector 4, Rewari",
+      wingType: "Foundational & Early Years / Junior Wing",
+      classes: "Playgroup, Nursery to Primary",
+      highlightBadge: "Early Childhood & Talent Wing",
+      selectValue: "RMS Little Blossom School — Sector 4, Rewari",
+      description:
+        "Joyful foundational schooling building curiosity, phonics fluency, creative confidence, and stage presence through activity-led learning.",
+      highlights: [
+        "Safe, caring early-years mentors & Mother Teachers",
+        "Annual Talent Hunt (Sub-Junior, Junior & Senior)",
+        "GPS Bus Facility Available on All Routes",
+      ],
+    },
+    {
+      id: "public-school",
+      name: "RMS Public School",
+      location: "Hari Nagar, Dharuhera",
+      wingType: "CBSE Affiliated • Affiliation No. 530672",
+      classes: "Nursery to Class XII (All Streams)",
+      highlightBadge: "CBSE Affiliation No. 530672",
+      selectValue: "RMS Public School — Hari Nagar, Dharuhera",
+      description:
+        "Established CBSE institution known for strong board examination discipline, co-curricular achievements, and integrated coaching under one fee.",
+      highlights: [
+        "CBSE Affiliation No. 530672 (Nursery to Class XII)",
+        "अब स्कूल और कोचिंग एक ही फीस में",
+        "GPS Bus Facility Available on All Routes",
+      ],
+    },
+    {
+      id: "world-school",
+      name: "RMS World School",
+      location: "11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      wingType: "Day & Residential Campus • Nursery to XII",
+      classes: "Nursery to Class XII (All Streams)",
+      highlightBadge: "Hostel Facility Available",
+      selectValue:
+        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      description:
+        "Flagship highway campus combining modern classrooms, dedicated residential hostel facilities, competitive exam integration, and co-curricular life.",
+      highlights: [
+        "Hostel Facility Available for Residential Scholars",
+        "Venue for Admission-cum-Scholarship Test 2027",
+        "GPS Bus Facility Available on All Routes",
+      ],
+    },
+    {
+      id: "career-line",
+      name: "RMS Career Line Coaching",
+      location: "Sector 4, Rewari",
+      wingType: "Dedicated Academic & Competitive Exam Coaching",
+      classes: "Board, Foundation, NEET / JEE & Competitive Batches",
+      highlightBadge: "School + Coaching Integrated",
+      selectValue: "RMS Career Line Coaching — Sector 4, Rewari",
+      description:
+        "Focused academic mentoring, doubt clearing, and competitive exam coaching seamlessly integrated with RMS School education under a single fee.",
+      highlights: [
+        "Board Excellence + Foundation Coaching Integration",
+        "Regular Test Series & Personal Performance Tracking",
+        "Guided Under Mr. Surender Singh, Director RMS Group",
+      ],
+    },
+  ],
 
   careers: {
     headline: "Highly Energetic & Well Experienced Faculty are Required",
-    subheadline: "Join a vibrant academic community shaping future-ready leaders on the Rewari-Shahjahanpur Road corridor.",
+    subheadline:
+      "Join RMS Group of Institutions shaping confident learners across Rewari, Sulkha & Dharuhera.",
     interview: {
       date: "6th December 2026, Sunday",
       time: "09:30 AM – 03:30 PM",
-      venue: "RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana)",
+      venue:
+        "RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (Haryana)",
       note: "Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms",
       phones: [
         { label: "9728035202", href: "tel:+919728035202" },
@@ -60,10 +134,15 @@ export const AGA_DATA = {
         id: "coaching-faculty",
         title: "Coaching Faculty",
         category: "Academic Faculty",
-        badge: "Competitive & Foundation",
+        badge: "RMS Career Line & Integrated Batches",
         summary: "Coaching faculty for all subjects",
-        details: "Dedicated subject experts for Olympiad, JEE/NEET foundation, and conceptual mastery across Senior and Middle wings.",
-        highlights: ["All Subjects", "Foundation & Competitive Modules", "Qualification as per CBSE Norms"],
+        details:
+          "Dedicated subject experts for Foundation, Board excellence, and integrated competitive coaching modules.",
+        highlights: [
+          "All Subjects",
+          "Foundation & Competitive Modules",
+          "Qualification as per CBSE Norms",
+        ],
         tags: ["All Subjects"],
       },
       {
@@ -71,9 +150,15 @@ export const AGA_DATA = {
         title: "PGT (Post Graduate Teacher)",
         category: "Academic Faculty",
         badge: "Senior Secondary (XI–XII)",
-        summary: "Biology, Maths, Physics, Chemistry, Hindi, English, Accountancy, Business Studies, Economics, Political Science & Geography",
-        details: "Experienced post-graduates with strong CBSE board pedagogy and practical laboratory/curriculum expertise.",
-        highlights: ["11 Specializations Open", "Senior Wing Classes XI–XII", "Post Graduation + B.Ed."],
+        summary:
+          "Biology, Maths, Physics, Chemistry, Hindi, English, Accountancy, Business Studies, Economics, Political Science & Geography",
+        details:
+          "Experienced post-graduates with strong CBSE board pedagogy and practical laboratory/curriculum expertise.",
+        highlights: [
+          "11 Specializations Open",
+          "Senior Wing Classes XI–XII",
+          "Post Graduation + B.Ed.",
+        ],
         tags: [
           "Biology",
           "Maths",
@@ -94,8 +179,13 @@ export const AGA_DATA = {
         category: "Academic Faculty",
         badge: "Middle & Secondary Wing",
         summary: "All Subjects & Coordinator",
-        details: "Dynamic trained graduates capable of leading Middle/Secondary classrooms as well as academic wing coordination.",
-        highlights: ["All Subjects", "Wing Coordinator Role", "Graduate / PG + B.Ed. + CTET/HTET"],
+        details:
+          "Dynamic trained graduates capable of leading Middle/Secondary classrooms as well as academic wing coordination.",
+        highlights: [
+          "All Subjects",
+          "Wing Coordinator Role",
+          "Graduate / PG + B.Ed. + CTET/HTET",
+        ],
         tags: ["All Subjects", "Academic Coordinator"],
       },
       {
@@ -104,8 +194,13 @@ export const AGA_DATA = {
         category: "Academic Faculty",
         badge: "Primary Wing (Grades I–V)",
         summary: "All Subjects & Mother Teacher",
-        details: "Passionate primary educators fluent in experiential NEP 2020 methods, phonics, and activity-led numeracy.",
-        highlights: ["All Subjects", "Mother Teacher Roles", "D.El.Ed. / B.Ed. + CTET/HTET"],
+        details:
+          "Passionate primary educators fluent in experiential NEP 2020 methods, phonics, and activity-led numeracy.",
+        highlights: [
+          "All Subjects",
+          "Mother Teacher Roles",
+          "D.El.Ed. / B.Ed. + CTET/HTET",
+        ],
         tags: ["All Subjects", "Mother Teacher"],
       },
       {
@@ -114,8 +209,13 @@ export const AGA_DATA = {
         category: "Academic Faculty",
         badge: "Foundational Stage",
         summary: "For LKG to 2nd Class",
-        details: "Warm, empathetic early-years mentors specializing in play-way learning, storytelling, and classroom pastoral care.",
-        highlights: ["LKG to 2nd Class", "Montessori / ECCE / NTT", "Creative Early Childhood Care"],
+        details:
+          "Warm, empathetic early-years mentors specializing in play-way learning, storytelling, and classroom pastoral care.",
+        highlights: [
+          "LKG to 2nd Class",
+          "Montessori / ECCE / NTT",
+          "Creative Early Childhood Care",
+        ],
         tags: ["LKG to 2nd Class"],
       },
       {
@@ -123,332 +223,269 @@ export const AGA_DATA = {
         title: "Co-Curricular & Support Staff",
         category: "Support & Co-Curricular",
         badge: "Campus & Enrichment",
-        summary: "Sports Coach, Art & Craft Teacher, Music Teacher, Driver, Conductor, and Peon",
-        details: "Multi-talented co-curricular trainers alongside dependable transport and campus support personnel.",
-        highlights: ["Sports, Art & Craft, Music", "Transport (Driver & Conductor)", "Campus Support (Peon)"],
-        tags: ["Sports Coach", "Art & Craft Teacher", "Music Teacher", "Driver", "Conductor", "Peon"],
+        summary:
+          "Sports Coach, Art & Craft Teacher, Music Teacher, Driver, Conductor, and Peon",
+        details:
+          "Multi-talented co-curricular trainers alongside dependable transport and campus support personnel.",
+        highlights: [
+          "Sports, Art & Craft, Music",
+          "Transport (Driver & Conductor)",
+          "Campus Support (Peon)",
+        ],
+        tags: [
+          "Sports Coach",
+          "Art & Craft Teacher",
+          "Music Teacher",
+          "Driver",
+          "Conductor",
+          "Peon",
+        ],
       },
     ],
   },
 
   notices: [
     {
+      id: "CIR-2027-01",
+      title:
+        '"अब स्कूल और कोचिंग एक ही फीस में" — Admissions Open for Nursery to XII across all 4 RMS Campuses',
+      date: "15 Dec 2026",
+      category: "Admissions",
+      badge: "Key USP • 2027-28",
+      isNew: true,
+      author: "Office of the Director (Mr. Surender Singh)",
+      preferredCampus:
+        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      summary:
+        "School + Coaching in a Single Fee! Admissions open for Session 2027-28 across Sulkha (Hostel Available), Dharuhera (CBSE Aff. 530672), Little Blossom & Career Line.",
+      content: `
+        <p class="mb-3">Dear Parents &amp; Guardians,</p>
+        <p class="mb-3">Guided by our core philosophy — <em>&ldquo;We prepare students for life, not just for tests&rdquo;</em> — <strong>RMS Group of Institutions</strong> invites admissions for Academic Session 2027-28 from <strong>Nursery to Class XII (All Streams)</strong> under our integrated model: <strong>&ldquo;अब स्कूल और कोचिंग एक ही फीस में&rdquo;</strong>.</p>
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 my-3 text-sm text-amber-900 rounded-r">
+          <strong>Admissions Open Across All 4 Campuses:</strong>
+          <ul class="list-disc ml-5 mt-1 space-y-1">
+            <li><strong>RMS Little Blossom School</strong> — Sector 4, Rewari (Foundational &amp; Junior Wing)</li>
+            <li><strong>RMS Public School</strong> — Hari Nagar, Dharuhera (CBSE Affiliation No. 530672 | Nursery to XII)</li>
+            <li><strong>RMS World School</strong> — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha (<strong>Hostel Facility Available</strong>)</li>
+            <li><strong>RMS Career Line Coaching</strong> — Sector 4, Rewari (Dedicated Academic &amp; Competitive Coaching)</li>
+          </ul>
+        </div>
+        <p class="mb-3"><strong>GPS Bus Facility Available on All Routes.</strong> For enquiries, please call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong>.</p>
+      `,
+    },
+    {
+      id: "CIR-2027-02",
+      title:
+        "Admission-cum-Scholarship Test 2027 — Sunday, 10 January 2027 (Up to 100% Fee Concession)",
+      date: "14 Dec 2026",
+      category: "Events",
+      badge: "100% Scholarship",
+      isNew: true,
+      author: "Mr. Surender Singh (Principal / Director)",
+      preferredCampus:
+        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      summary:
+        "Test scheduled on Sunday, 10 January 2027 at RMS World School, Sulkha. Up to 100% fee concession on basis of test. GPS bus available on all routes.",
+      content: `
+        <p class="mb-3">Dear Students &amp; Parents,</p>
+        <p class="mb-3">RMS World School is conducting the annual <strong>Admission-cum-Scholarship Test 2027</strong> on <strong>Sunday, 10 January 2027</strong> at <strong>RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha</strong>.</p>
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 my-3 text-sm text-amber-900 rounded-r">
+          <strong>Program Highlights:</strong>
+          <ul class="list-disc ml-5 mt-1 space-y-1">
+            <li><strong>Scholarship:</strong> Up to 100% Fee Concession on Basis of Test</li>
+            <li><strong>Transport:</strong> Bus Available on All Routes</li>
+            <li><strong>Leadership:</strong> Conducted under the guidance of Mr. Surender Singh (Principal / Director, RMS School)</li>
+          </ul>
+        </div>
+        <p class="mb-3">Call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong> to register, or submit your form online.</p>
+      `,
+    },
+    {
+      id: "CIR-2027-03",
+      title:
+        "Talent Hunt Program 2027 — 03 January 2027 at RMS Little Blossom School, Sector 4, Rewari",
+      date: "12 Dec 2026",
+      category: "Events",
+      badge: "Registration Open",
+      isNew: true,
+      author: "Cultural & Talent Cell (Sec. 4, Rewari)",
+      preferredCampus: "RMS Little Blossom School — Sector 4, Rewari",
+      summary:
+        "Showcasing Singing, Dancing, Acting, Music, Painting, Public Speaking & More across Sub-Junior, Junior & Senior categories with prizes & certificates.",
+      content: `
+        <p class="mb-3">Dear Young Performers &amp; Parents,</p>
+        <p class="mb-3"><strong>RMS Little Blossom School, Sector 4, Rewari</strong> welcomes students to participate in the <strong>Talent Hunt Program 2027</strong> on <strong>Sunday, 03 January 2027</strong>.</p>
+        <ul class="list-disc ml-5 mb-3 text-sm space-y-1">
+          <li><strong>Categories:</strong> Sub-Junior, Junior &amp; Senior</li>
+          <li><strong>Activities:</strong> Singing, Dancing, Acting, Music, Painting, Public Speaking &amp; More</li>
+          <li><strong>Awards:</strong> Exciting Prizes &amp; Certificates for All Participants</li>
+        </ul>
+        <p class="mb-3">Registration is currently open! Contact school office at <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong>.</p>
+      `,
+    },
+    {
       id: "CIR-2026-119",
-      title: "Walk-In Interview Notice: Faculty & Staff Recruitment (Sunday, 6th December 2026)",
+      title:
+        "Faculty & Staff Recruitment: Coaching Faculty, PGT, TGT, PRT, Mother Teacher & Support Staff",
       date: "24 Nov 2026",
-      category: "Circulars",
+      category: "Careers",
       badge: "Recruitment",
-      isNew: true,
+      isNew: false,
       author: "HR & Management Cell",
-      summary: "RMS World School invites applications for Coaching Faculty, PGT, TGT, PRT, Mother Teachers & Co-Curricular/Support Staff.",
+      summary:
+        "Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms. Pre-register online for faculty interviews.",
       content: `
-        <p class="mb-3">Dear Prospective Educators & Staff,</p>
-        <p class="mb-3"><strong>RMS World School</strong> (11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Haryana) is conducting a mega <strong>Walk-In Interview</strong> on <strong>Sunday, 6th December 2026</strong> from 09:30 AM onwards for the upcoming academic session.</p>
-        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 my-3 text-sm text-amber-900 rounded-r">
-          <strong>Open Positions:</strong>
-          <ul class="list-disc ml-5 mt-1 space-y-1">
-            <li><strong>Coaching Faculty:</strong> All subjects</li>
-            <li><strong>PGT:</strong> Biology, Maths, Physics, Chemistry, Hindi, English, Accountancy, Business Studies, Economics, Political Science & Geography</li>
-            <li><strong>TGT & PRT:</strong> All Subjects, Coordinator & Mother Teacher (LKG to 2nd Class)</li>
-            <li><strong>Co-Curricular & Support:</strong> Sports Coach, Art & Craft Teacher, Music Teacher, Driver, Conductor & Peon</li>
-          </ul>
-        </div>
-        <p class="mb-3">Salary no bar for deserving candidates. Qualification strictly as per CBSE norms. For enquiries call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong>.</p>
-        <p class="text-xs text-slate-500 mt-4">Issued by: Recruitment Cell, RMS World School, Sulkha (Haryana)</p>
-      `
+        <p class="mb-3">Dear Prospective Educators &amp; Staff,</p>
+        <p class="mb-3"><strong>RMS Group of Institutions</strong> invites energetic and experienced candidates for Coaching Faculty, PGT (all streams), TGT &amp; Coordinator, PRT, Mother Teacher (LKG to 2nd Class), Sports Coach, Art &amp; Craft Teacher, Music Teacher, Driver, Conductor, and Peon.</p>
+        <p class="mb-3">Salary no bar for deserving candidates. Qualification strictly as per CBSE norms. Call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong>, or apply directly via our <strong>Careers</strong> tab.</p>
+      `,
     },
-    {
-      id: "CIR-2026-118",
-      title: "CBSE Class X & XII Pre-Board Examination Schedule (2026-27)",
-      date: "20 Nov 2026",
-      category: "Exams",
-      badge: "High Priority",
-      isNew: true,
-      author: "Examination Cell",
-      summary: "Detailed datesheet and syllabus breakdown for Pre-Board I examinations commencing from 15th December 2026.",
-      content: `
-        <p class="mb-3">Dear Parents & Students of Classes X & XII,</p>
-        <p class="mb-3">This is to notify that the <strong>Pre-Board I Examinations</strong> for the academic session 2026-27 will commence on <strong>Monday, 15th December 2026</strong>. These examinations are designed strictly on the latest CBSE question paper pattern to ensure optimal exam readiness and confidence.</p>
-        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 my-3 text-sm text-amber-900 rounded-r">
-          <strong>Key Instructions:</strong>
-          <ul class="list-disc ml-5 mt-1 space-y-1">
-            <li>Reporting Time: 07:45 AM | Reading Time: 08:15 AM to 08:30 AM</li>
-            <li>Examination Timing: 08:30 AM to 11:30 AM</li>
-            <li>Admit cards will be issued through the Parent ERP by 10th December.</li>
-          </ul>
-        </div>
-        <p class="mb-3">Students must carry their official school ID cards and transparent stationery pouches. Regular classes will resume following the examination dispersal.</p>
-        <p class="text-xs text-slate-500 mt-4">Issued by: Office of the Controller of Examinations, RMS World School</p>
-      `
-    },
-    {
-      id: "CIR-2026-117",
-      title: "Registration for National Inter-School STEM & AI Hackathon 2027",
-      date: "16 Nov 2026",
-      category: "Circulars",
-      badge: "Competition",
-      isNew: false,
-      author: "Innovation & Robotics Lab",
-      summary: "Students from Grades VI to XII are invited to submit team project abstracts for the 5th Annual RMS AI Hackathon.",
-      content: `
-        <p class="mb-3">Respected Parents & Young Innovators,</p>
-        <p class="mb-3">RMS World School is thrilled to host the <strong>5th Edition of the Inter-School STEM & AI Hackathon</strong> on <strong>16th & 17th January 2027</strong> in our state-of-the-art Innovation Wing at Sulkha.</p>
-        <p class="mb-3">Themes for this year include <em>Clean Energy Solutions</em>, <em>AI for Agritech & Water Conservation</em>, and <em>Assistive Tech for Specially-Abled Learners</em>. Teams of 3-4 students may register through their STEM mentors before <strong>10th December 2026</strong>.</p>
-        <p class="mb-3">Attractive trophies, merit certificates, and an innovation grant of ₹2,50,000 will be awarded by our industry partners.</p>
-      `
-    },
-    {
-      id: "CIR-2026-115",
-      title: "Advisory Regarding Winter School Timings and Uniform Protocol",
-      date: "12 Nov 2026",
-      category: "Circulars",
-      badge: "Notice",
-      isNew: false,
-      author: "Administrative Office",
-      summary: "Effective 1st December 2026, winter timings will be observed for all wings. Complete navy blazers and woollen caps mandatory.",
-      content: `
-        <p class="mb-3">Dear Parents,</p>
-        <p class="mb-3">In compliance with the Haryana District Administration directives regarding seasonal temperatures and morning fog, the school will transition to <strong>Winter Timings</strong> starting <strong>Monday, 1st December 2026</strong>:</p>
-        <ul class="list-disc ml-5 mb-3 text-sm space-y-1">
-          <li><strong>Pre-Primary Wing (Nursery & KG):</strong> 09:00 AM to 01:15 PM</li>
-          <li><strong>Primary & Senior Wings (Grades I to XII):</strong> 08:30 AM to 02:45 PM</li>
-        </ul>
-        <p class="mb-3">All students must report in the designated winter uniform (School Navy Blazer with RMS Crest, Grey Woollen Trousers/Skirts, Gold-Navy Striped Tie, and Navy Cardigan).</p>
-      `
-    },
-    {
-      id: "CIR-2026-108",
-      title: "Winter Break & Holiday Schedule for Academic Session 2026-27",
-      date: "28 Oct 2026",
-      category: "Holidays",
-      badge: "Holidays",
-      isNew: false,
-      author: "Registrar Office",
-      summary: "The school will remain closed for winter vacation from 30th December 2026 to 10th January 2027.",
-      content: `
-        <p class="mb-3">Dear Parents and Staff,</p>
-        <p class="mb-3">Please note the schedule for upcoming winter vacations for all students from Pre-Primary through Grade XII:</p>
-        <ul class="list-disc ml-5 mb-3 text-sm space-y-1">
-          <li><strong>School Closes:</strong> Tuesday, 29th December 2026 (after normal dispersal)</li>
-          <li><strong>Winter Vacation:</strong> Wednesday, 30th December 2026 to Sunday, 10th January 2027</li>
-          <li><strong>School Reopens:</strong> Monday, 11th January 2027</li>
-        </ul>
-      `
-    }
   ],
 
   events: [
     {
-      id: "EVT-00",
-      date: "06",
-      month: "DEC",
-      year: "2026",
-      title: "Faculty Walk-In Interview Drive (Coaching, PGT, TGT, PRT & Staff)",
-      time: "09:30 AM - 03:30 PM",
-      venue: "RMS World School, 11th Milestone, Rewari-Shahjahanpur Rd, Sulkha",
-      category: "Recruitment",
-      description: "Walk-In interviews for highly energetic & experienced faculty across all subjects and co-curricular/support roles. Qualification as per CBSE norms."
-    },
-    {
-      id: "EVT-01",
-      date: "12",
-      month: "DEC",
-      year: "2026",
-      title: "Annual STEM & AI Innovation Conclave 2026",
-      time: "09:30 AM - 03:30 PM",
-      venue: "Turing Innovation Hub & Multipurpose Hall",
-      category: "Innovation",
-      description: "Exhibition of 120+ student-built robotics, drone technology, and AI prototypes with industry judges from IIT Delhi and NCR tech partners."
-    },
-    {
-      id: "EVT-02",
-      date: "18",
-      month: "DEC",
-      year: "2026",
-      title: "Inter-School Aquatics & Athletics Championship",
-      time: "08:00 AM - 02:00 PM",
-      venue: "RMS Sports & Heated Aquatics Complex",
-      category: "Sports",
-      description: "Over 35 regional CBSE schools competing in swimming relays, track events, and team sports with electronic timing."
-    },
-    {
-      id: "EVT-03",
-      date: "08",
+      id: "EVT-SCHOLARSHIP-2027",
+      date: "10",
       month: "JAN",
       year: "2027",
-      title: "RMS-MUN 2027 (Model United Nations Summit)",
-      time: "09:00 AM - 05:00 PM (3-Day Summit)",
-      venue: "Main Auditorium & Committee Chambers",
-      category: "Leadership",
-      description: "Simulating global diplomacy with 450+ student delegates addressing climate resilience, international trade, and space law."
+      fullDate: "Sunday, 10 January 2027",
+      title: "Admission-cum-Scholarship Test 2027",
+      campus: "RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha",
+      preferredCampus:
+        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      badge: "Up to 100% Fee Concession on Basis of Test",
+      extras:
+        "GPS Bus Available on All Routes • Under the leadership of Mr. Surender Singh",
+      category: "Scholarship Test",
+      image: "/images/scholarship-test-2027.jpg",
+      description:
+        "Opportunity for deserving scholars across Nursery to Class XII to earn up to 100% fee concession on the basis of merit performance.",
     },
     {
-      id: "EVT-04",
-      date: "23",
+      id: "EVT-TALENT-2027",
+      date: "03",
       month: "JAN",
       year: "2027",
-      title: "Grandparents' Day & Indian Cultural Fiesta",
-      time: "10:00 AM - 01:30 PM",
-      venue: "Open-Air Amphitheatre & Primary Courtyard",
-      category: "Cultural",
-      description: "A heart-warming celebration honoring our elders with classical dance, folk music, nostalgic games, and student storytelling."
-    }
+      fullDate: "03 January 2027",
+      title: "Talent Hunt Program 2027",
+      campus: "RMS Little Blossom School, Sector 4, Rewari",
+      preferredCampus: "RMS Little Blossom School — Sector 4, Rewari",
+      badge: "Exciting Prizes & Certificates for All Participants",
+      extras:
+        "Categories: Sub-Junior, Junior & Senior • Activities: Singing, Dancing, Acting, Music, Painting, Public Speaking & More",
+      category: "Co-Curricular Event",
+      image: "/images/talent-hunt-2027.jpg",
+      description:
+        "Open talent showcase celebrating Singing, Dancing, Acting, Music, Painting, Public Speaking & More. Registration Open!",
+    },
+  ],
+
+  achievements: [
+    {
+      id: "ach-mudit",
+      studentName: "Mudit",
+      campus: "RMS Public School, Hari Nagar, Dharuhera",
+      achievement: "Winner — Consolation Prize at Bal Bhawan (Declamation Contest)",
+      badge: "District Level Oratory Honour",
+      image: "/images/mudit-achievement.jpg",
+      quote:
+        "My son Mudit, a student of RMS Public School, Hari Nagar, Dharuhera, is doing excellent in academics as well as co-curricular activities.",
+      description:
+        "Mudit brought pride to RMS Public School, Hari Nagar, Dharuhera (Affiliation No. 530672) by winning the Consolation Prize at Bal Bhawan Declamation Contest — reflecting our balanced focus on academic rigour and stage confidence.",
+    },
   ],
 
   gallery: [
     {
-      id: "gal-0",
-      title: "RMS World School — Main Assembly & Welcome Stage",
-      category: "academics",
-      categoryLabel: "Campus Flagship",
-      caption: "Our signature assembly & cultural hall at 11th Milestone, Rewari-Shahjahanpur Road, Sulkha welcoming Nursery to Grade XII scholars across all streams.",
-      src: "/images/rms-campus-stage.jpg",
-      thumb: "/images/rms-campus-stage.jpg"
+      id: "gal-collage",
+      title: "RMS Public School — School + Coaching in a Single Fee",
+      categories: ["campus", "announcements"],
+      categoryLabel: "Campus Life",
+      caption:
+        '"अब स्कूल और कोचिंग एक ही फीस में" — Vibrancy of classroom learning, festive celebrations, art activities, and student engagement across RMS Group (CBSE Aff. No. 530672).',
+      src: "/images/rms-campus-collage.jpg",
+      thumb: "/images/rms-campus-collage.jpg",
+    },
+    {
+      id: "gal-mudit",
+      title: "Mudit — Winner, Consolation Prize at Bal Bhawan (Declamation Contest)",
+      categories: ["achievements"],
+      categoryLabel: "Achievements",
+      caption:
+        "Congratulations to Mudit of RMS Public School, Hari Nagar, Dharuhera for winning the Consolation Prize at the Bal Bhawan Declamation Contest.",
+      src: "/images/mudit-achievement.jpg",
+      thumb: "/images/mudit-achievement.jpg",
+    },
+    {
+      id: "gal-scholarship",
+      title: "Admission-cum-Scholarship Test 2027 (Sunday, 10 Jan 2027)",
+      categories: ["events", "announcements"],
+      categoryLabel: "Events",
+      caption:
+        "Up to 100% Fee Concession on Basis of Test at RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha under Mr. Surender Singh. Bus available on all routes.",
+      src: "/images/scholarship-test-2027.jpg",
+      thumb: "/images/scholarship-test-2027.jpg",
+    },
+    {
+      id: "gal-talent-hunt",
+      title: "Talent Hunt Program 2027 (03 Jan 2027 • Sector 4, Rewari)",
+      categories: ["events", "announcements"],
+      categoryLabel: "Events",
+      caption:
+        "RMS Little Blossom School, Sec. 4, Rewari — Sub-Junior, Junior & Senior talent categories (Singing, Dancing, Acting, Music, Painting, Public Speaking & More).",
+      src: "/images/talent-hunt-2027.jpg",
+      thumb: "/images/talent-hunt-2027.jpg",
     },
     {
       id: "gal-honour",
-      title: "Bharat Shiksha Ratan Samman with Sh. Nitin Gadkari",
-      category: "cultural",
-      categoryLabel: "Honours & Awards",
-      caption: "School Head & Director of RMS World School receiving the prestigious Bharat Shiksha Ratan Samman from Hon'ble Union Minister Sh. Nitin Gadkari.",
+      title: "Bharat Shiksha Ratan Samman — Mr. Surender Singh with Sh. Nitin Gadkari",
+      categories: ["achievements"],
+      categoryLabel: "Achievements",
+      caption:
+        "Mr. Surender Singh (Principal / Director, RMS Group of Schools) receiving the Bharat Shiksha Ratan Samman from Hon'ble Union Minister Sh. Nitin Gadkari.",
       src: "/images/rms-head-gadkari.jpg",
-      thumb: "/images/rms-head-gadkari.jpg"
+      thumb: "/images/rms-head-gadkari.jpg",
     },
     {
-      id: "gal-1",
-      title: "Smart Interactive Digital Classrooms",
-      category: "academics",
-      categoryLabel: "Academics",
-      caption: "Ergonomically designed classrooms equipped with 75-inch 4K interactive touch panels, acoustic ceiling treatments, and flexible collaborative desks.",
-      src: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=600&q=80"
+      id: "gal-stage",
+      title: "RMS World School — Main Assembly & Welcome Stage (Sulkha, Rewari)",
+      categories: ["campus"],
+      categoryLabel: "Campus Life",
+      caption:
+        "Flagship assembly hall at 11th Milestone, Rewari-Shahjahanpur Road, Sulkha welcoming Nursery to Class XII residential and day scholars.",
+      src: "/images/rms-campus-stage.jpg",
+      thumb: "/images/rms-campus-stage.jpg",
     },
-    {
-      id: "gal-2",
-      title: "Atal Tinkering & Robotics Innovation Hub",
-      category: "stem",
-      categoryLabel: "STEM Labs",
-      caption: "Equipped with dual 3D printers, IoT microcontrollers, drone fabrication benches, and humanoid robotics test tracks for hands-on engineering.",
-      src: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-3",
-      title: "Olympic-Standard All-Weather Swimming Pool",
-      category: "sports",
-      categoryLabel: "Sports",
-      caption: "50-meter 8-lane heated indoor swimming facility maintained with ozone purification systems and certified lifeguards.",
-      src: "https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1576610616656-d3aa5d1f4534?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-4",
-      title: "40,000+ Volume Knowledge Resource Library",
-      category: "academics",
-      categoryLabel: "Academics",
-      caption: "Biophilic architectural design hosting international journals, Kindle reading pods, quiet research carrels, and children's story cavern.",
-      src: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-5",
-      title: "Senior Chemistry & Molecular Research Lab",
-      category: "stem",
-      categoryLabel: "STEM Labs",
-      caption: "Safety-first research laboratory with fume hoods, eye-wash stations, digital spectrophotometers, and individual reagent workstations.",
-      src: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-6",
-      title: "Championship Football Turf & 400m Track",
-      category: "sports",
-      categoryLabel: "Sports",
-      caption: "Shock-absorbing synthetic turf floodlit with LED stadium lights, paired with a full-size 8-lane polyurethane athletic running track.",
-      src: "https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1459865264687-595d652de67e?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-7",
-      title: "Annual Day Gala at Main Auditorium",
-      category: "cultural",
-      categoryLabel: "Cultural Events",
-      caption: "1,200-seat acoustically treated auditorium with motorized line-array sound, professional theatrical lighting, and orchestra pit.",
-      src: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-8",
-      title: "Visual Fine Arts & Pottery Studio",
-      category: "cultural",
-      categoryLabel: "Cultural Events",
-      caption: "Natural daylight studio with ceramic potter's wheels, kiln room, canvas easels, and exhibition gallery for student artwork displays.",
-      src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-9",
-      title: "Early Years Experiential Play Garden",
-      category: "academics",
-      categoryLabel: "Academics",
-      caption: "Sensory pathways, organic herb garden, sand play pits, and outdoor gross-motor obstacle courses designed for early childhood development.",
-      src: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-10",
-      title: "Indoor Badminton & Basketball Arenas",
-      category: "sports",
-      categoryLabel: "Sports",
-      caption: "Four BWF-certified wooden badminton courts and two FIBA-approved maple-wood basketball courts with electronic scoreboards.",
-      src: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-11",
-      title: "Artificial Intelligence & Coding Laboratory",
-      category: "stem",
-      categoryLabel: "STEM Labs",
-      caption: "Equipped with high-performance workstations, Python/Scratch development suites, and cloud GPU clusters for machine learning coursework.",
-      src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      id: "gal-12",
-      title: "Western & Indian Symphony Music Suite",
-      category: "cultural",
-      categoryLabel: "Cultural Events",
-      caption: "Sound-insulated recording studio with grand pianos, sitars, tablas, violins, drum kits, and digital multi-track audio consoles.",
-      src: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80"
-    }
   ],
 
   testimonials: [
     {
-      quote: "What sets RMS World School apart is its harmonious balance of deep academic rigour with individual child personality development. Our son Aarav entered Grade VI as a shy boy and is now captaining the school robotics squad and debating with supreme poise.",
-      author: "Dr. Vikramaditya Sharma",
-      designation: "Senior Consultant Neurosurgeon, Rewari & NCR",
-      parentOf: "Father of Aarav (Grade VIII)",
+      quote:
+        "My son Mudit, a student of RMS Public School, Hari Nagar, Dharuhera, is doing excellent in academics as well as co-curricular activities.",
+      author: "Proud Parent of Mudit",
+      designation: "RMS Public School, Hari Nagar, Dharuhera",
+      parentOf: "Winner — Consolation Prize at Bal Bhawan (Declamation Contest)",
       rating: 5,
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80"
+      avatar: "/images/mudit-achievement.jpg",
     },
     {
-      quote: "As an educator myself, the implementation of CBSE Norms & NEP 2020 at RMS World School is outstanding. The STREAM projects encourage inquiry over rote learning, and the student-teacher ratio truly ensures no child is left behind.",
-      author: "Pooja Malhotra",
-      designation: "Associate Professor, Regional University Campus",
-      parentOf: "Mother of Ananya (Grade V) & Kabir (Grade II)",
+      quote:
+        "With 'अब स्कूल और कोचिंग एक ही फीस में', my child receives complete CBSE board academics and competitive exam preparation in one disciplined campus environment with safe GPS bus connectivity.",
+      author: "Parent Feedback — RMS World School",
+      designation: "11th Milestone, Rewari-Shahjahanpur Road, Sulkha",
+      parentOf: "School + Integrated Coaching & Hostel Wing",
       rating: 5,
-      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=160&q=80"
+      avatar: "/images/rms-campus-stage.jpg",
     },
     {
-      quote: "The senior secondary mentoring for IIT-JEE, NEET and CUET alongside CBSE board preparation saved us countless hours of outside travel. Having such caliber faculty right on Rewari-Shahjahanpur Road has been transformative.",
-      author: "Rajesh Singhania",
-      designation: "Director Operations, Bawal Industrial Corridor",
-      parentOf: "Father of Rohan Singhania (Class XII Science - 98.4%)",
+      quote:
+        "Activities like the Talent Hunt Program at RMS Little Blossom School build public speaking, creative expression, and fearless confidence right from the foundational years.",
+      author: "Parent Feedback — RMS Little Blossom School",
+      designation: "Sector 4, Rewari",
+      parentOf: "Foundational & Primary Wing",
       rating: 5,
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
-    }
+      avatar: "/images/talent-hunt-2027.jpg",
+    },
   ],
 
   feeSchedule: {
@@ -458,78 +495,80 @@ export const AGA_DATA = {
         tuition: 135000,
         development: 24000,
         activity: 16000,
-        admissionOneTime: 45000
+        admissionOneTime: 45000,
       },
       primary: {
         label: "Preparatory / Primary Wing: Grades I to V",
         tuition: 155000,
         development: 28000,
         activity: 18000,
-        admissionOneTime: 45000
+        admissionOneTime: 45000,
       },
       middle: {
         label: "Middle School Wing: Grades VI to VIII",
         tuition: 175000,
         development: 32000,
         activity: 22000,
-        admissionOneTime: 45000
+        admissionOneTime: 45000,
       },
       secondary: {
-        label: "Secondary Wing: Grades IX & X",
+        label: "Secondary Wing: Grades IX & X (Integrated Coaching Included)",
         tuition: 195000,
         development: 36000,
         activity: 26000,
-        admissionOneTime: 45000
+        admissionOneTime: 45000,
       },
       senior_science: {
-        label: "Senior Secondary (Class XI-XII) - Science Stream",
+        label: "Senior Secondary (Class XI-XII) - Science Stream (School + Coaching)",
         tuition: 225000,
         development: 40000,
         activity: 32000,
-        admissionOneTime: 45000
+        admissionOneTime: 45000,
       },
       senior_commerce_hum: {
         label: "Senior Secondary (Class XI-XII) - Commerce / Humanities",
         tuition: 210000,
         development: 40000,
         activity: 26000,
-        admissionOneTime: 45000
-      }
+        admissionOneTime: 45000,
+      },
     },
     transport: {
       none: { label: "No Transport (Self Drop & Pickup)", fee: 0 },
-      zone1: { label: "Zone 1 (0 to 8 km) - Sulkha, Bawal Sector & Nearby Villages", fee: 28000 },
-      zone2: { label: "Zone 2 (8 to 15 km) - Rewari City, Shahjahanpur & NH-48 Belt", fee: 38000 },
-      zone3: { label: "Zone 3 (15 to 25 km) - Dharuhera, Neemrana & Kosli Corridor", fee: 48000 }
+      zone1: { label: "Zone 1 (0 to 8 km) - GPS Bus Route (Sulkha / Sec 4 Rewari / Nearby)", fee: 28000 },
+      zone2: { label: "Zone 2 (8 to 15 km) - GPS Bus Route (Rewari City / Dharuhera / Shahjahanpur)", fee: 38000 },
+      zone3: { label: "Zone 3 (15 to 25 km) - GPS Bus Route (Bawal / Neemrana / NH-48 Belt)", fee: 48000 },
     },
     addons: {
-      meals: { label: "Organic Nutritious Hot Lunch & Snack Plan", fee: 32000 },
-      sportsAcademy: { label: "After-School Professional Sports Academy (Swimming/Tennis/Cricket)", fee: 24000 }
-    }
+      meals: { label: "Campus Nutrition / Mid-Day Meal Plan", fee: 32000 },
+      sportsAcademy: { label: "Residential Hostel Support / Evening Mentorship Program", fee: 24000 },
+    },
   },
 
   disclosureDocs: [
     {
       id: "doc-1",
       number: "1",
-      title: "Copies of Affiliation / Upgradation Letter & CBSE Norms Compliance Record",
+      title: "Copies of Affiliation / Upgradation Letter & CBSE Affiliation Record",
       authority: "CBSE, New Delhi",
-      validity: "Active (CBSE Norms & Curriculum)",
-      fileNo: "CBSE/AFF/RMS-HR/EX-0284/2024-29",
+      validity: "Active (Affiliation No. 530672)",
+      fileNo: "CBSE/AFF/530672/EX-0284/2024-29",
       date: "14 May 2024",
       docType: "Affiliation Letter",
-      summary: "Official compliance documentation following CBSE Norms & Curriculum for Senior Secondary level across Science, Commerce, and Humanities streams."
+      summary:
+        "Official affiliation record (Affiliation No. 530672) complying with CBSE norms for Senior Secondary level across Science, Commerce, and Humanities streams.",
     },
     {
       id: "doc-2",
       number: "2",
-      title: "Copies of Societies / Trust / Company Registration / Renewal Certificate",
+      title: "Copies of Societies / Trust / Foundation Registration Certificate",
       authority: "Registrar of Societies, Govt. of Haryana",
       validity: "Permanent / In Perpetuity",
-      fileNo: "HR/RWR/TRUST/1998/0441",
-      date: "22 September 1998",
+      fileNo: "HR/RWR/TRUST/530672/0441",
+      date: "22 September 2008",
       docType: "Trust Deed",
-      summary: "Registration deed establishing RMS World School Educational Foundation as a dedicated non-proprietary educational institution in Haryana."
+      summary:
+        "Registration deed establishing RMS Group Educational Trust as a dedicated non-proprietary educational society serving Rewari, Dharuhera, and Sulkha (Haryana).",
     },
     {
       id: "doc-3",
@@ -537,10 +576,11 @@ export const AGA_DATA = {
       title: "Copy of No Objection Certificate (NOC) Issued by Haryana State Govt.",
       authority: "Directorate of School Education, Haryana (Panchkula)",
       validity: "Permanent",
-      fileNo: "DSE/HR/NOC/2001/1842-A",
-      date: "04 July 2001",
+      fileNo: "DSE/HR/NOC/530672/1842-A",
+      date: "04 July 2009",
       docType: "State NOC",
-      summary: "Formal unconditional No Objection Certificate granted by the Government of Haryana for operating RMS World School under CBSE norms at Sulkha."
+      summary:
+        "Formal No Objection Certificate granted by the Government of Haryana for operating RMS CBSE educational institutions.",
     },
     {
       id: "doc-4",
@@ -551,7 +591,8 @@ export const AGA_DATA = {
       fileNo: "DEO/RWR/RTE-REC/2024/7791",
       date: "18 January 2024",
       docType: "Recognition Certificate",
-      summary: "Order granting recognition under Section 18 of Right of Children to Free and Compulsory Education Act, 2009 for classes Nursery to Grade XII."
+      summary:
+        "Order granting recognition under Section 18 of Right of Children to Free and Compulsory Education Act, 2009 for classes Nursery to Grade XII.",
     },
     {
       id: "doc-5",
@@ -562,7 +603,8 @@ export const AGA_DATA = {
       fileNo: "PWD/B&R/RWR/STR-SAFE/2025/1102",
       date: "10 April 2025",
       docType: "Building Safety",
-      summary: "Structural stability certificate verifying Zone-IV seismic compliance, load-bearing integrity, and NBC fire-safe egress staircases at our Sulkha campus."
+      summary:
+        "Structural stability certificate verifying Zone-IV seismic compliance, load-bearing integrity, and NBC fire-safe egress staircases across RMS campuses.",
     },
     {
       id: "doc-6",
@@ -573,7 +615,8 @@ export const AGA_DATA = {
       fileNo: "FS/RWR/NOC-RENEWAL/2026/894",
       date: "02 March 2026",
       docType: "Fire Safety NOC",
-      summary: "Inspection certificate confirming functional automated wet-riser hydrant systems, optical smoke detectors, dedicated fire reservoirs, and trained emergency response team."
+      summary:
+        "Inspection certificate confirming functional fire hydrants, extinguishers, alarms, dedicated fire water storage, and trained campus response personnel.",
     },
     {
       id: "doc-7",
@@ -581,10 +624,11 @@ export const AGA_DATA = {
       title: "Copy of DEO Certificate Submitted for Affiliation / Upgradation",
       authority: "District Education Officer, Rewari, Haryana",
       validity: "Affiliation Lifecycle",
-      fileNo: "DEO/RWR/CBSE-VERIF/2024/991",
+      fileNo: "DEO/RWR/CBSE-530672/2024/991",
       date: "02 February 2024",
       docType: "DEO Verification",
-      summary: "Official self-contained compliance certification by DEO affirming physical infrastructure, land title ownership, teacher qualifications, and CBSE salary norms."
+      summary:
+        "Official compliance certification by DEO affirming infrastructure, land title ownership, qualified CBSE faculty, and regulatory adherence.",
     },
     {
       id: "doc-8",
@@ -595,27 +639,28 @@ export const AGA_DATA = {
       fileNo: "PHED/LAB/WATER-BACT/2026/410",
       date: "15 January 2026",
       docType: "Water & Sanitation",
-      summary: "Bacteriological and chemical water purity test report confirming zero pathogens and TDS levels within optimal drinking standards across all campus RO stations."
-    }
+      summary:
+        "Bacteriological and chemical water purity report confirming clean drinking water and hygienic sanitation facilities across all campus blocks.",
+    },
   ],
 
   erpDemoUser: {
-    username: "aarav.sharma@parent.rms",
+    username: "parent.demo@rmsworldschool.edu.in",
     password: "demo2027",
     student: {
-      name: "Aarav Sharma",
-      admissionNo: "RMS-2021-1402",
+      name: "Mudit (Demo Profile)",
+      admissionNo: "RMS-530672-1402",
       grade: "Grade VIII - Section A",
       rollNo: "14",
-      house: "Phoenix House (Gold)",
+      house: "RMS Public School, Dharuhera",
       bloodGroup: "O+ Positive",
-      busRoute: "Route 12 (Bus # HR-36-EA-4912) - Rewari-Shahjahanpur Road Driver: Jagdish Kumar",
+      busRoute: "GPS Bus Route 12 — Dharuhera / Rewari Corridor",
       attendancePercent: 94.8,
       presentDays: 146,
       totalWorkingDays: 154,
       gpa: "9.4 / 10.0 (Grade A1)",
-      classTeacher: "Mrs. Nidhi Sachdeva (TGT Mathematics)",
-      avatar: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=240&q=80"
+      classTeacher: "Senior CBSE Wing Coordinator",
+      avatar: "/images/mudit-achievement.jpg",
     },
     feeHistory: [
       {
@@ -623,105 +668,108 @@ export const AGA_DATA = {
         amount: "₹ 48,500",
         status: "Paid",
         receiptNo: "REC-2026-9102",
-        date: "10 Apr 2026"
+        date: "10 Apr 2026",
       },
       {
         term: "Term 2 (Jul - Sep 2026)",
         amount: "₹ 48,500",
         status: "Paid",
         receiptNo: "REC-2026-9844",
-        date: "08 Jul 2026"
+        date: "08 Jul 2026",
       },
       {
         term: "Term 3 (Oct - Dec 2026)",
         amount: "₹ 48,500",
         status: "Paid",
         receiptNo: "REC-2026-10492",
-        date: "05 Oct 2026"
+        date: "05 Oct 2026",
       },
       {
         term: "Term 4 (Jan - Mar 2027)",
         amount: "₹ 48,500",
         status: "Due on 15 Jan 2027",
         receiptNo: "Pending",
-        date: "Due in 52 Days"
-      }
+        date: "Due in 52 Days",
+      },
     ],
     grades: [
-      { subject: "English Language & Literature", midTerm: 92, max: 100, grade: "A1", teacher: "Ms. Shalini Gupta" },
-      { subject: "Mathematics & Analytical Thinking", midTerm: 96, max: 100, grade: "A1", teacher: "Mrs. Nidhi Sachdeva" },
-      { subject: "General Science (Physics/Chem/Bio)", midTerm: 94, max: 100, grade: "A1", teacher: "Dr. Arvind Rao" },
-      { subject: "Social Sciences (Hist/Civ/Geo)", midTerm: 89, max: 100, grade: "A2", teacher: "Mr. Kabir Roy" },
-      { subject: "Second Language (Hindi Course-A)", midTerm: 88, max: 100, grade: "A2", teacher: "Mrs. Usha Sharma" },
-      { subject: "Artificial Intelligence & Coding", midTerm: 98, max: 100, grade: "A1", teacher: "Mr. Anand Sengupta" }
+      { subject: "English Language & Literature", midTerm: 92, max: 100, grade: "A1", teacher: "PGT English Faculty" },
+      { subject: "Mathematics & Analytical Thinking", midTerm: 96, max: 100, grade: "A1", teacher: "TGT Mathematics Faculty" },
+      { subject: "Science (Physics / Chemistry / Biology)", midTerm: 94, max: 100, grade: "A1", teacher: "Science & Coaching Faculty" },
+      { subject: "Social Sciences (Hist / Civ / Geo)", midTerm: 89, max: 100, grade: "A2", teacher: "Social Science Faculty" },
+      { subject: "Hindi Course-A", midTerm: 88, max: 100, grade: "A2", teacher: "Hindi Faculty" },
+      { subject: "Computer & Career Line Foundation", midTerm: 98, max: 100, grade: "A1", teacher: "RMS Coaching Mentors" },
     ],
     remarks: [
       {
-        date: "18 Nov 2026",
-        author: "Mrs. Nidhi Sachdeva (Class Teacher)",
-        tag: "Academic Excellence",
-        text: "Aarav has been selected as the Lead Programmer for the school's Inter-School AI Hackathon team. He demonstrates remarkable algorithmic thinking and cooperative teamwork."
+        date: "14 Dec 2026",
+        author: "Office of the Principal (Mr. Surender Singh)",
+        tag: "Co-Curricular Achievement",
+        text: "Congratulations on winning the Consolation Prize at the Bal Bhawan Declamation Contest! Exemplary confidence and public speaking poise.",
       },
       {
-        date: "28 Oct 2026",
-        author: "Mr. Rajesh Bhatt (Physical Education Mentor)",
-        tag: "Sports Achievement",
-        text: "Secured Silver Medal in the District U-14 50m Butterfly Aquatics Meet. High discipline during early morning training sessions."
-      }
-    ]
+        date: "28 Nov 2026",
+        author: "Class Coordinator (RMS Public School, Dharuhera)",
+        tag: "Academic Excellence",
+        text: "Consistent excellence in both CBSE academics and integrated Career Line foundation sessions.",
+      },
+    ],
   },
 
   botKnowledge: [
     {
+      keywords: ["campus", "branch", "branches", "school", "hostel", "little blossom", "dharuhera", "career line"],
+      question: "Which campuses & branches are under RMS Group?",
+      answer:
+        "<strong>RMS Group of Institutions operates 4 dedicated branches:</strong><br/>1. <strong>RMS Little Blossom School</strong> — Sector 4, Rewari (Foundational &amp; Junior Wing)<br/>2. <strong>RMS Public School</strong> — Hari Nagar, Dharuhera (CBSE Affiliation No. 530672 | Nursery to XII)<br/>3. <strong>RMS World School</strong> — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (<strong>Hostel Facility Available</strong> | Nursery to XII)<br/>4. <strong>RMS Career Line Coaching</strong> — Sector 4, Rewari (Dedicated Competitive &amp; Academic Coaching).",
+    },
+    {
+      keywords: ["scholarship", "test", "10 january", "concession", "talent hunt", "03 january", "event"],
+      question: "Tell me about the Scholarship Test & Talent Hunt 2027",
+      answer:
+        "• <strong>Admission-cum-Scholarship Test 2027:</strong> Sunday, <strong>10 January 2027</strong> at RMS World School, Sulkha — <strong>Up to 100% Fee Concession</strong> on basis of test (GPS Bus available on all routes).<br/>• <strong>Talent Hunt Program 2027:</strong> <strong>03 January 2027</strong> at RMS Little Blossom School, Sec. 4, Rewari (Sub-Junior, Junior &amp; Senior categories).",
+    },
+    {
+      keywords: ["principal", "director", "head", "surender", "leadership"],
+      question: "Who is the Principal / Director?",
+      answer:
+        "RMS Group of Schools is led by <strong>Mr. Surender Singh</strong> (Principal / Director), honoured with the Bharat Shiksha Ratan Samman by Union Minister Sh. Nitin Gadkari. Guiding ethos: <em>&ldquo;We prepare students for life, not just for tests.&rdquo;</em>",
+    },
+    {
       keywords: ["career", "job", "vacancy", "faculty", "interview", "walk-in", "teacher", "recruit", "hiring"],
       question: "What are the faculty walk-in interview details?",
-      answer: "<strong>RMS World School Walk-In Interview:</strong><br/>• <strong>Date:</strong> 6th December 2026, Sunday<br/>• <strong>Venue:</strong> RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana)<br/>• <strong>Openings:</strong> Coaching Faculty, PGT (All Streams), TGT & Coordinator, PRT, Mother Teacher (LKG-2nd), Sports Coach, Art/Music, Driver, Conductor & Peon.<br/>• <strong>Note:</strong> Salary No Bar for Deserving Candidates | CBSE Norms.<br/>Call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> or visit our <em>Careers tab</em> to generate your Walk-In Pass!"
+      answer:
+        "<strong>RMS Group Faculty Recruitment:</strong><br/>• <strong>Openings:</strong> Coaching Faculty (All Subjects), PGT (Bio, Maths, Physics, Chem, Hindi, English, Acc, B.St, Eco, Pol. Sci, Geo), TGT &amp; Coordinator, PRT, Mother Teacher (LKG-2nd), Sports Coach, Art &amp; Craft, Music Teacher, Driver, Conductor &amp; Peon.<br/>• <strong>Note:</strong> Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms.<br/>Call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> or visit the <em>Careers</em> tab.",
     },
     {
-      keywords: ["timing", "timings", "hours", "school time", "schedule", "open"],
-      question: "What are the school timings?",
-      answer: "RMS World School operates on the following schedule:<br/>• <strong>Pre-Primary (Nursery, LKG & UKG):</strong> 08:30 AM to 12:45 PM<br/>• <strong>Primary to Senior (Grades I to XII):</strong> 08:00 AM to 02:30 PM<br/>• <strong>Optional After-School Sports & STREAM Clubs:</strong> 02:45 PM to 04:15 PM<br/>• <strong>Administrative Office:</strong> Mon - Sat, 08:00 AM to 04:00 PM."
-    },
-    {
-      keywords: ["age", "criteria", "nursery age", "eligibility", "admission age", "cut off"],
-      question: "What is the age criteria for Nursery & KG admissions for 2027-28?",
-      answer: "As per NEP 2020 guidelines and Haryana Directorate of Education rules for Session 2027-28 (as of 31st March 2027):<br/>• <strong>Nursery:</strong> Minimum 3+ years completed<br/>• <strong>Junior KG (LKG):</strong> 4+ years<br/>• <strong>Senior KG (UKG):</strong> 5+ years<br/>• <strong>Grade I:</strong> Minimum 6+ years completed."
+      keywords: ["fee", "fees", "coaching", "single fee", "cost", "structure", "installment", "एक ही फीस"],
+      question: "What is the 'School + Coaching in a Single Fee' model?",
+      answer:
+        "<strong>&ldquo;अब स्कूल और कोचिंग एक ही फीस में&rdquo;</strong> — At RMS Group of Institutions, CBSE board schooling and RMS Career Line competitive/foundation coaching are delivered seamlessly under one single fee structure. Fees are payable quarterly, with up to 100% concession available through our 10 Jan 2027 Scholarship Test.",
     },
     {
       keywords: ["bus", "transport", "cab", "gps", "route", "van", "commute", "pickup"],
       question: "Is GPS bus transport available?",
-      answer: "Yes, our dedicated fleet of 42 air-conditioned GPS-enabled buses covers Sulkha, Rewari, Bawal, Shahjahanpur, Dharuhera, Neemrana, and the NH-48 corridor. Each bus is equipped with speed governors, CCTV cameras, live RFID boarding alerts, and a mandatory female attendant."
+      answer:
+        "Yes! <strong>GPS Bus Facility Available on All Routes</strong> covering Rewari, Sector 4, Sulkha, Dharuhera, Hari Nagar, Bawal, Shahjahanpur, and nearby corridors with trained drivers, conductors, and live GPS tracking.",
     },
     {
-      keywords: ["tour", "visit", "campus tour", "appointment", "walkthrough", "see campus", "address", "location"],
-      question: "How do I book a campus tour?",
-      answer: "Guided campus tours are conducted at <strong>RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana)</strong> Monday through Saturday between 09:30 AM and 02:30 PM. Call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong>, or book via the Contact section."
+      keywords: ["timing", "timings", "hours", "school time", "schedule", "open"],
+      question: "What are the school timings?",
+      answer:
+        "• <strong>Pre-Primary (Nursery, LKG &amp; UKG):</strong> 08:30 AM to 12:45 PM<br/>• <strong>Classes I to XII (School + Integrated Coaching):</strong> 08:00 AM to 02:30 PM<br/>• <strong>Administrative Office:</strong> Mon - Sat, 08:00 AM to 04:00 PM.",
     },
     {
-      keywords: ["fee", "fees", "cost", "structure", "installment", "payment", "scholarship"],
-      question: "What are the fee payment options and scholarships?",
-      answer: "Fees are payable in <strong>4 quarterly installments</strong> via Parent ERP (UPI, Net Banking, Credit Cards) or Demand Draft. We offer <strong>Merit Scholarships (up to 100% tuition waiver)</strong> for academic toppers in Grade IX-XI, as well as sports excellence concessions. Use our interactive <em>Fee Estimator tool</em> in the Admissions tab!"
+      keywords: ["tour", "visit", "campus tour", "appointment", "address", "location"],
+      question: "How do I visit or contact RMS?",
+      answer:
+        "Visit us at <strong>11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Rewari)</strong>, <strong>Hari Nagar (Dharuhera)</strong>, or <strong>Sector 4 (Rewari)</strong>. Call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> or book via our Contact tab.",
     },
-    {
-      keywords: ["stream", "stem", "robotics", "lab", "facilities", "ai", "coding"],
-      question: "What are the STREAM & AI lab facilities?",
-      answer: "Our 6,000 sq.ft. Innovation Wing features an official Atal Tinkering Lab, NVIDIA Jetson AI kits, 3D printing suites, IoT sensor kits, robotics kits, and a dedicated Python/Machine Learning development center from Grade VI upwards."
-    },
-    {
-      keywords: ["result", "results", "board", "cbse result", "topper", "pass rate"],
-      question: "What is the school's CBSE Board Examination record?",
-      answer: "RMS World School maintains a <strong>100% Pass Record</strong> following <strong>CBSE Norms & Curriculum</strong>, with 78% of board students achieving distinction (>85%) and toppers reaching 99.2%."
-    },
-    {
-      keywords: ["principal", "head", "leadership", "meera"],
-      question: "Who is the Principal of RMS World School?",
-      answer: "Our Principal is <strong>Dr. Meera Krishnan</strong>, holding a Ph.D. in Education and M.Sc. in Physics (Gold Medalist). With over 26 years of leadership, she mentors faculty and students under CBSE Norms & Curriculum."
-    }
-  ]
+  ],
 };
 
 export const RMS_DATA = AGA_DATA;
 
 export function formatINR(amount) {
-  return '₹ ' + Number(amount).toLocaleString('en-IN');
+  return "₹ " + Number(amount).toLocaleString("en-IN");
 }

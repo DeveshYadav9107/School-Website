@@ -42,26 +42,26 @@ export function Navbar({ currentView, onNavigate, onOpenErpModal }) {
           <div className="flex items-center gap-3 flex-wrap justify-center md:justify-start">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-semibold border border-gold-500/30">
               <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
-              Admissions Open for 2027-28
+              Admissions Open 2027-28 (Nursery to XII)
             </span>
             <span className="hidden sm:inline text-slate-500">|</span>
             <span className="text-slate-300">
-              Affiliation: <strong className="text-white">{AGA_DATA.school.board}</strong>
+              CBSE Affiliation No: <strong className="text-white">{AGA_DATA.school.affiliationNo}</strong>
             </span>
           </div>
 
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
-            <a href="tel:+919728035202" className="hover:text-gold-400 transition-colors flex items-center gap-1">
+            <a href="tel:+919728035202" className="hover:text-gold-400 transition-colors flex items-center gap-1 font-medium">
               <Phone className="w-3.5 h-3.5 text-gold-500" />
               <span>{AGA_DATA.school.phone}</span>
             </a>
             <span className="text-slate-600 hidden sm:inline">|</span>
-            <a href="tel:+917988720175" className="hover:text-gold-400 transition-colors hidden sm:flex items-center gap-1">
+            <a href="tel:+917988720175" className="hover:text-gold-400 transition-colors flex items-center gap-1 font-medium">
               <Phone className="w-3.5 h-3.5 text-gold-500" />
               <span>{AGA_DATA.school.phoneAlt}</span>
             </a>
             <span className="text-slate-600 hidden lg:inline">|</span>
-            <a href={`mailto:${AGA_DATA.school.email}`} className="hover:text-gold-400 transition-colors hidden lg:flex items-center gap-1">
+            <a href={`mailto:${AGA_DATA.school.email}`} className="hover:text-gold-400 transition-colors hidden xl:flex items-center gap-1">
               <Mail className="w-3.5 h-3.5 text-gold-500" />
               <span>{AGA_DATA.school.email}</span>
             </a>
@@ -98,10 +98,10 @@ export function Navbar({ currentView, onNavigate, onOpenErpModal }) {
               </div>
               <div className="flex flex-col">
                 <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white font-heading leading-tight group-hover:text-gold-400 transition-colors">
-                  RMS World School
+                  {AGA_DATA.school.groupName}
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-medium text-gold-400 tracking-wider uppercase">
-                  Nurturing Curiosity, Shaping Character • Sulkha, Haryana
+                <span className="text-[10px] sm:text-[11px] font-medium text-gold-400 tracking-wide">
+                  {AGA_DATA.school.tagline}
                 </span>
               </div>
             </button>
@@ -162,8 +162,10 @@ export function Navbar({ currentView, onNavigate, onOpenErpModal }) {
                 <div className="flex items-center gap-2.5">
                   <Emblem className="w-9 h-9" />
                   <div>
-                    <span className="font-bold text-base font-heading block leading-none">RMS World School</span>
-                    <span className="text-[10px] text-gold-400">Sulkha, Haryana</span>
+                    <span className="font-bold text-sm font-heading block leading-tight">
+                      {AGA_DATA.school.groupName}
+                    </span>
+                    <span className="text-[10px] text-gold-400">CBSE Aff. No. {AGA_DATA.school.affiliationNo}</span>
                   </div>
                 </div>
                 <button
@@ -191,7 +193,7 @@ export function Navbar({ currentView, onNavigate, onOpenErpModal }) {
                     <span>{link.label}</span>
                     {link.isFeatured && (
                       <span className="px-2 py-0.5 text-[10px] rounded-full bg-gold-500 text-navy-950 font-bold">
-                        Walk-In 6 Dec
+                        Hiring
                       </span>
                     )}
                   </button>
@@ -218,9 +220,11 @@ export function Navbar({ currentView, onNavigate, onOpenErpModal }) {
                 <LogIn className="w-4 h-4" />
                 Parent ERP Portal
               </button>
-              <p className="text-[11px] text-center text-slate-400">
-                Helpline: {AGA_DATA.school.phone} | {AGA_DATA.school.phoneAlt}
-              </p>
+              <div className="text-[11px] text-center text-slate-400 space-x-2">
+                <a href="tel:+919728035202" className="hover:text-gold-400">{AGA_DATA.school.phone}</a>
+                <span>|</span>
+                <a href="tel:+917988720175" className="hover:text-gold-400">{AGA_DATA.school.phoneAlt}</a>
+              </div>
             </div>
           </aside>
         </div>

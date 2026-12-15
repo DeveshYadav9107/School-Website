@@ -1,21 +1,22 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, BookOpen, Cpu, FlaskConical, ChevronRight } from 'lucide-react';
+import { Sparkles, BookOpen, Compass, FlaskConical, ChevronRight } from 'lucide-react';
 import { RevealOnScroll } from './RevealOnScroll';
+import { AGA_DATA } from '@/data/academyData';
 
 export function AcademicWings({ onNavigate }) {
   const wings = [
     {
-      age: 'Ages 3 - 6 Years',
-      title: 'Foundational Wing',
-      subtitle: 'Nursery, LKG, UKG',
+      age: 'Foundational Stage',
+      title: 'RMS Little Blossom',
+      subtitle: 'Nursery, LKG, UKG & Primary',
       icon: <Sparkles className="w-6 h-6 text-gold-400" />,
-      desc: 'Sensorial discovery, phonics immersion, play-based numeracy, and fine-motor coordination in nature-inspired classrooms.',
+      desc: 'Joyful activity-based literacy, phonics immersion, creative arts, and stage confidence with Mother Teachers.',
       points: [
-        'Reggio Emilia & Montessori blend',
-        'Outdoor tactile sand & sensory labs',
-        '10:1 Nurturing care ratio',
+        'Mother Teacher care (LKG to 2nd)',
+        'Talent Hunt cultural grooming',
+        'Sector 4, Rewari Wing',
       ],
       cta: 'Curriculum Details',
       target: 'academics',
@@ -23,13 +24,13 @@ export function AcademicWings({ onNavigate }) {
     {
       age: 'Grades I to V',
       title: 'Preparatory Wing',
-      subtitle: 'Foundational Mastery',
+      subtitle: 'Strong Conceptual Base',
       icon: <BookOpen className="w-6 h-6 text-gold-400" />,
-      desc: 'Experiential literacy, mental arithmetic, integrated social sciences, and bilingual linguistic confidence.',
+      desc: 'Structured English & Hindi fluency, foundational Mathematics, Environmental Science, and co-curricular clubs.',
       points: [
-        'Inquiry-based STREAM projects',
-        'Junior coding & Scratch animation',
-        'Compulsory swimming & athletics',
+        'NEP 2020 activity-led learning',
+        'Declamation & communication prep',
+        'GPS Bus available on all routes',
       ],
       cta: 'Curriculum Details',
       target: 'academics',
@@ -37,13 +38,13 @@ export function AcademicWings({ onNavigate }) {
     {
       age: 'Grades VI to VIII',
       title: 'Middle School Wing',
-      subtitle: 'Critical Thinking & STEAM',
-      icon: <Cpu className="w-6 h-6 text-gold-400" />,
-      desc: 'Analytical thinking, Python programming, robotics tinkering, third language mastery (French, German, Sanskrit), and debate.',
+      subtitle: 'CBSE + Career Foundation',
+      icon: <Compass className="w-6 h-6 text-gold-400" />,
+      desc: 'Analytical rigour paired with early Career Line foundation concepts for Science, Math, and competitive reasoning.',
       points: [
-        'Atal Tinkering Lab & IoT sensors',
-        'Inter-school Model UN participation',
-        'Scientific research paper writing',
+        'Single fee integrated coaching',
+        'Regular diagnostic test series',
+        'District academic & stage honours',
       ],
       cta: 'Curriculum Details',
       target: 'academics',
@@ -51,13 +52,13 @@ export function AcademicWings({ onNavigate }) {
     {
       age: 'Grades IX to XII',
       title: 'Senior Secondary',
-      subtitle: 'Science, Commerce, Arts',
+      subtitle: 'Science, Commerce & Arts',
       icon: <FlaskConical className="w-6 h-6 text-gold-400" />,
-      desc: 'Rigorous CBSE board syllabus synchronized with integrated JEE, NEET, CUET, and CLAT preparation modules.',
+      desc: 'Comprehensive CBSE curriculum (Aff. No. 530672) integrated seamlessly with RMS Career Line competitive coaching.',
       points: [
-        'Artificial Intelligence as 6th subject',
-        'Global university career counseling',
-        'Advanced research internships',
+        `"${AGA_DATA.school.uspHindi}"`,
+        'Hostel facility at Sulkha campus',
+        'Up to 100% Merit Scholarship',
       ],
       cta: 'Subject Combinations',
       target: 'academics',
@@ -70,13 +71,13 @@ export function AcademicWings({ onNavigate }) {
         <RevealOnScroll variant="fade-up">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-gold-600 bg-gold-50 px-3 py-1 rounded-full border border-gold-200">
-              CBSE Norms &amp; NEP 2020 Framework
+              CBSE Affiliation No. {AGA_DATA.school.affiliationNo} • NEP 2020
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-800 font-heading mt-3">
               Comprehensive Academic Wings
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-2">
-              Structured progressive learning from early childhood wonder to senior secondary mastery.
+              {AGA_DATA.school.tagline} — Progressive education from Nursery to Class XII with integrated coaching.
             </p>
           </div>
         </RevealOnScroll>
@@ -96,8 +97,8 @@ export function AcademicWings({ onNavigate }) {
                   <ul className="text-xs text-slate-600 space-y-1.5 mb-6">
                     {w.points.map((p, pIdx) => (
                       <li key={pIdx} className="flex items-center gap-1.5 font-medium">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold-500" />
-                        {p}
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-500 flex-shrink-0" />
+                        <span>{p}</span>
                       </li>
                     ))}
                   </ul>

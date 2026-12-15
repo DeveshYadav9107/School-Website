@@ -4,10 +4,12 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { MetricsStrip } from '@/components/MetricsStrip';
+import { CampusBranches } from '@/components/CampusBranches';
 import { PrincipalWelcome } from '@/components/PrincipalWelcome';
 import { AcademicWings } from '@/components/AcademicWings';
 import { NoticeBoardEvents } from '@/components/NoticeBoardEvents';
 import { FacilitiesShowcase } from '@/components/FacilitiesShowcase';
+import { StudentAchievements } from '@/components/StudentAchievements';
 import { TestimonialsCarousel } from '@/components/TestimonialsCarousel';
 import { FeeEstimator } from '@/components/FeeEstimator';
 import { AdmissionEnquiryForm } from '@/components/AdmissionEnquiryForm';
@@ -20,12 +22,16 @@ import { AdmissionsChatbot } from '@/components/AdmissionsChatbot';
 import { ParentErpModal } from '@/components/ParentErpModal';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
-import { Eye, Shield, Briefcase, ArrowRight, Calendar } from 'lucide-react';
+import { useToast } from '@/context/ToastContext';
+import { AGA_DATA } from '@/data/academyData';
+import { Eye, Shield, Briefcase, ArrowRight, Award, Sparkles } from 'lucide-react';
 
 export default function Home() {
+  const { showToast } = useToast();
   const [currentView, setCurrentView] = useState('home');
   const [erpModalOpen, setErpModalOpen] = useState(false);
   const [enquiryGrade, setEnquiryGrade] = useState('');
+  const [preferredCampus, setPreferredCampus] = useState('');
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -64,6 +70,24 @@ export default function Home() {
     }
   };
 
+  const handleApplyToCampus = (campusValue, eventTitle) => {
+    setPreferredCampus(campusValue);
+    setCurrentView('admissions');
+    window.location.hash = 'admissions';
+    showToast(
+      eventTitle
+        ? `Selected ${campusValue} for "${eventTitle}". Complete the enquiry form below.`
+        : `Selected "${campusValue}" in the Admission Enquiry Form!`,
+      'info'
+    );
+    setTimeout(() => {
+      const formEl = document.getElementById('admission-form-card');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 150);
+  };
+
   return (
     <>
       <Navbar
@@ -81,7 +105,7 @@ export default function Home() {
             <Hero onNavigate={handleNavigate} />
             <MetricsStrip />
 
-            {/* Subtle Highlight Banner for Faculty Recruitment Drive */}
+            {/* Subtle Highlight Banner for Faculty Recruitment */}
             <section className="bg-navy-900 border-b border-gold-500/30 text-white py-3.5">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
                 <div className="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
@@ -90,10 +114,8 @@ export default function Home() {
                     Faculty Recruitment
                   </span>
                   <span className="text-slate-200 font-medium text-center sm:text-left">
-                    Highly Energetic &amp; Well Experienced Faculty Required • Walk-In Interview:{' '}
-                    <strong className="text-gold-300 inline-flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 inline" /> 6th Dec 2026 (Sunday)
-                    </strong>
+                    Highly Energetic &amp; Well Experienced Faculty Required (Coaching, PGT, TGT, PRT, Mother Teacher &amp; Staff) —{' '}
+                    <strong className="text-gold-300">Salary No Bar for Deserving Candidates</strong>
                   </span>
                 </div>
                 <button
@@ -107,25 +129,42 @@ export default function Home() {
               </div>
             </section>
 
-            <PrincipalWelcome onNavigate={handleNavigate} />
-            <AcademicWings onNavigate={handleNavigate} />
-            <NoticeBoardEvents />
+            {/* Our Campuses & Branches (4 Real Branches) */}
+            <CampusBranches onApplyToCampus={handleApplyToCampus} />
 
+            {/* Principal / Director Mr. Surender Singh Leadership Section */}
+            <PrincipalWelcome onNavigate={handleNavigate} />
+
+            {/* Comprehensive Academic Wings */}
+            <AcademicWings onNavigate={handleNavigate} />
+
+            {/* Live Notice Board & Real 2027 Featured Events (Scholarship Test & Talent Hunt) */}
+            <NoticeBoardEvents
+              onEnquireEvent={handleApplyToCampus}
+              onNavigate={handleNavigate}
+            />
+
+            {/* Campus Pillars, Real Student Achievement Spotlight & Real Parent Testimonials */}
             <section className="py-16 lg:py-24 bg-white">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <FacilitiesShowcase onNavigate={handleNavigate} />
+                <StudentAchievements onNavigate={handleNavigate} />
                 <TestimonialsCarousel />
               </div>
             </section>
 
+            {/* Final CTA Banner */}
             <section className="bg-gradient-to-r from-gold-500 via-gold-600 to-amber-600 text-navy-950 py-12">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
                 <div className="text-center md:text-left">
+                  <span className="inline-block px-3 py-0.5 rounded-full bg-navy-950 text-gold-400 text-xs font-extrabold mb-2">
+                    {AGA_DATA.school.uspHindi}
+                  </span>
                   <h2 className="text-2xl sm:text-3xl font-extrabold font-heading tracking-tight text-navy-950">
-                    Ready to Give Your Child the RMS World School Advantage?
+                    {AGA_DATA.school.tagline}
                   </h2>
                   <p className="text-sm text-navy-900 font-medium mt-1">
-                    Admissions now underway for Session 2027-28 across Pre-Primary to Grade XI at Sulkha, Haryana.
+                    Admissions open across all 4 RMS Campuses for Nursery to Class XII • CBSE Affiliation No. {AGA_DATA.school.affiliationNo}
                   </p>
                 </div>
                 <div className="flex items-center gap-3 flex-wrap justify-center">
@@ -156,10 +195,14 @@ export default function Home() {
           <div>
             <div className="bg-navy-900 text-white py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Our Legacy &amp; Philosophy</span>
-                <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">About RMS World School</h1>
+                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">
+                  Our Philosophy &amp; Vision • CBSE Affiliation No. {AGA_DATA.school.affiliationNo}
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">
+                  About {AGA_DATA.school.groupName}
+                </h1>
                 <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-                  Founded in 1998, RMS World School has nurtured over 12,000 alumni who lead with intellect, purpose, and compassionate leadership across the globe.
+                  &ldquo;{AGA_DATA.school.tagline}&rdquo; — Delivering integrated CBSE education and coaching across Rewari (Sec. 4), Sulkha, and Hari Nagar (Dharuhera) under the guidance of Mr. Surender Singh.
                 </p>
               </div>
             </div>
@@ -173,7 +216,7 @@ export default function Home() {
                     </div>
                     <h2 className="text-2xl font-bold text-navy-800 font-heading mb-3">Our Vision</h2>
                     <p className="text-sm text-slate-700 leading-relaxed font-normal">
-                      To be a beacon of transformative education in Haryana where scientific inquiry and timeless humanist ethics converge, inspiring students to lead sustainable, purposeful, and globally meaningful lives.
+                      &ldquo;{AGA_DATA.school.tagline}&rdquo; — To build resilient, ethical, and academically confident learners equipped for university studies, competitive milestones, and responsible citizenship.
                     </p>
                   </div>
                 </RevealOnScroll>
@@ -183,9 +226,9 @@ export default function Home() {
                     <div className="w-12 h-12 bg-navy-800 text-gold-400 rounded-xl flex items-center justify-center mb-4">
                       <Shield className="w-6 h-6" />
                     </div>
-                    <h2 className="text-2xl font-bold text-navy-800 font-heading mb-3">Our Mission</h2>
+                    <h2 className="text-2xl font-bold text-navy-800 font-heading mb-3">Our Integrated Mission</h2>
                     <p className="text-sm text-slate-700 leading-relaxed font-normal">
-                      To provide child-centric experiential learning aligned with CBSE Norms &amp; Curriculum and NEP 2020 standards, cultivating critical thinking, emotional intelligence, athletic stamina, and societal responsibility.
+                      Through <strong>{AGA_DATA.school.uspHindi}</strong>, we unite CBSE school instruction (Affiliation No. 530672) with RMS Career Line competitive mentoring, hostel hospitality at Sulkha, and GPS transport on all routes.
                     </p>
                   </div>
                 </RevealOnScroll>
@@ -201,10 +244,10 @@ export default function Home() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
-                    { num: '01', title: 'Intellectual Rigour', desc: 'Encouraging curiosity over conformity, deep conceptual comprehension, and research-minded inquiry.' },
-                    { num: '02', title: 'Ethical Leadership', desc: 'Instilling transparency, moral courage, empathy, and active civic participation in community upliftment.' },
-                    { num: '03', title: 'Global Competence', desc: 'Multilingual proficiency, intercultural fluency, Model UN leadership, and environmental stewardship.' },
-                    { num: '04', title: 'Holistic Wellness', desc: 'Dedicated sports academies, mindfulness guidance, nutrition hygiene, and emotional resilience counseling.' },
+                    { num: '01', title: 'School + Coaching', desc: 'Integrated CBSE Academics & Career Line Coaching delivered smoothly under one single fee.' },
+                    { num: '02', title: 'Co-Curricular Confidence', desc: 'Talent Hunt stages, Bal Bhawan Declamation Contests, music, painting, and leadership growth.' },
+                    { num: '03', title: 'Hostel & Safety Care', desc: 'Structured residential hostel at RMS World School (Sulkha) with GPS bus access on every route.' },
+                    { num: '04', title: 'Merit Accessibility', desc: 'Up to 100% fee concession opportunities via the annual Admission-cum-Scholarship Test.' },
                   ].map((pillar, i) => (
                     <RevealOnScroll key={pillar.num} delay={i * 75} variant="fade-up">
                       <div className="h-full p-6 bg-white rounded-xl border border-slate-200 shadow-sm text-center card-glow">
@@ -217,54 +260,65 @@ export default function Home() {
                 </div>
               </div>
 
+              {/* Authentic Leadership Showcase (No Dummy Names) */}
               <div>
                 <RevealOnScroll variant="fade-up">
                   <div className="text-center max-w-2xl mx-auto mb-10">
-                    <span className="text-xs font-bold uppercase tracking-wider text-gold-600">Academic Leadership</span>
-                    <h2 className="text-3xl font-extrabold text-navy-800 font-heading mt-2">Guided by Visionary Educators</h2>
+                    <span className="text-xs font-bold uppercase tracking-wider text-gold-600">Leadership &amp; Institutional Highlights</span>
+                    <h2 className="text-3xl font-extrabold text-navy-800 font-heading mt-2">
+                      Guided by Mr. Surender Singh
+                    </h2>
                   </div>
                 </RevealOnScroll>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {[
-                    {
-                      name: 'School Head & Director',
-                      role: 'Vision & School Leadership',
-                      qual: 'Honoured at Bharat Shiksha Ratan Samman by Sh. Nitin Gadkari',
-                      img: '/images/rms-head-gadkari.jpg',
-                    },
-                    {
-                      name: 'Dr. Meera Krishnan',
-                      role: 'Principal (Academics)',
-                      qual: 'Ph.D. Education, 26+ Years Experience',
-                      img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
-                    },
-                    {
-                      name: 'Mrs. Shweta Banerjee',
-                      role: 'Vice Principal (Senior Wing)',
-                      qual: 'M.A., B.Ed., CBSE Resource Person',
-                      img: 'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=400&q=80',
-                    },
-                    {
-                      name: 'Mr. Anand Sengupta',
-                      role: 'Head of Innovation & STEM',
-                      qual: 'B.Tech IIT Roorkee, Robotics Mentor',
-                      img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-                    },
-                  ].map((leader, idx) => (
-                    <RevealOnScroll key={leader.name} delay={idx * 75} variant="fade-up">
-                      <div className="h-full bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm text-center p-4 card-glow">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <RevealOnScroll delay={0} variant="fade-up">
+                    <div className="h-full bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row items-center gap-6 card-glow">
+                      <div className="w-44 h-44 flex-shrink-0 rounded-2xl overflow-hidden bg-navy-950 p-1.5 border-2 border-gold-400">
                         <img
-                          src={leader.img}
-                          alt={leader.name}
-                          className="w-36 h-36 rounded-2xl object-cover mx-auto mb-3 border-2 border-gold-400 shadow-sm"
+                          src="/images/rms-head-gadkari.jpg"
+                          alt="Mr. Surender Singh receiving Bharat Shiksha Ratan Samman from Sh. Nitin Gadkari"
+                          className="w-full h-full object-contain rounded-xl"
                         />
-                        <h3 className="text-base font-bold text-navy-800 font-heading">{leader.name}</h3>
-                        <p className="text-xs text-gold-600 font-semibold">{leader.role}</p>
-                        <p className="text-[11px] text-slate-500 mt-1">{leader.qual}</p>
                       </div>
-                    </RevealOnScroll>
-                  ))}
+                      <div className="space-y-2 text-center sm:text-left">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-800 text-[11px] font-bold">
+                          <Award className="w-3.5 h-3.5" />
+                          Bharat Shiksha Ratan Samman
+                        </span>
+                        <h3 className="text-xl font-extrabold text-navy-800 font-heading">Mr. Surender Singh</h3>
+                        <p className="text-xs font-bold text-gold-600">Principal / Director, RMS Group of Schools</p>
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                          Honoured by Sh. Nitin Gadkari (Hon&apos;ble Union Minister, Govt. of India) for leadership in value-based K-12 education across Haryana.
+                        </p>
+                      </div>
+                    </div>
+                  </RevealOnScroll>
+
+                  <RevealOnScroll delay={90} variant="fade-up">
+                    <div className="h-full bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row items-center gap-6 card-glow">
+                      <div className="w-44 h-44 flex-shrink-0 rounded-2xl overflow-hidden bg-navy-950 p-1.5 border-2 border-gold-400">
+                        <img
+                          src="/images/rms-campus-collage.jpg"
+                          alt="RMS Public School Campus Activities and Single Fee Program"
+                          className="w-full h-full object-contain rounded-xl"
+                        />
+                      </div>
+                      <div className="space-y-2 text-center sm:text-left">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-navy-100 text-navy-800 text-[11px] font-bold">
+                          <Sparkles className="w-3.5 h-3.5 text-gold-600" />
+                          CBSE Affiliation No. 530672
+                        </span>
+                        <h3 className="text-xl font-extrabold text-navy-800 font-heading">
+                          4 Campuses, One Vision
+                        </h3>
+                        <p className="text-xs font-bold text-gold-600">{AGA_DATA.school.uspHindi}</p>
+                        <p className="text-xs text-slate-600 leading-relaxed">
+                          Serving students from Nursery to XII across RMS World School (Sulkha), RMS Public School (Dharuhera), RMS Little Blossom &amp; RMS Career Line Coaching (Sec. 4, Rewari).
+                        </p>
+                      </div>
+                    </div>
+                  </RevealOnScroll>
                 </div>
               </div>
             </div>
@@ -278,10 +332,12 @@ export default function Home() {
           <div>
             <div className="bg-navy-900 text-white py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">CBSE Norms &amp; Curriculum • NEP 2020</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">
+                  CBSE Affiliation No. {AGA_DATA.school.affiliationNo} • {AGA_DATA.school.uspHindi}
+                </span>
                 <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">Academic Excellence</h1>
                 <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-                  Our dual focus combines Board examination mastery with analytical thinking, creative expression, and high-tech STEM readiness.
+                  {AGA_DATA.school.tagline} Combining strong CBSE Board preparation (Nursery to XII) with dedicated RMS Career Line competitive coaching in one unified fee.
                 </p>
               </div>
             </div>
@@ -290,7 +346,7 @@ export default function Home() {
               <div>
                 <RevealOnScroll variant="fade-up">
                   <div className="text-center max-w-2xl mx-auto mb-8">
-                    <span className="text-xs font-bold uppercase tracking-wider text-gold-600">Class XI &amp; XII Baskets</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-gold-600">Class XI &amp; XII All Streams</span>
                     <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-800 font-heading mt-2">Senior Secondary Subject Choices</h2>
                   </div>
                 </RevealOnScroll>
@@ -301,11 +357,11 @@ export default function Home() {
                       <div>
                         <span className="px-3 py-1 bg-navy-800 text-white text-xs font-bold rounded-full">Science Stream</span>
                         <h3 className="text-lg font-bold text-navy-800 font-heading mt-3">Medical &amp; Non-Medical</h3>
-                        <p className="text-xs text-slate-600 mt-1 mb-4">Integrated with JEE Main/Advanced, NEET, and Olympiad coaching.</p>
+                        <p className="text-xs text-slate-600 mt-1 mb-4">Integrated with RMS Career Line NEET / JEE &amp; foundation coaching.</p>
                         <div className="space-y-2 text-xs text-slate-700">
                           <div className="p-2 bg-slate-50 rounded"><strong>Core:</strong> English Core, Physics, Chemistry</div>
                           <div className="p-2 bg-slate-50 rounded"><strong>Elective 1:</strong> Mathematics or Biology</div>
-                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 2:</strong> Computer Science, AI, Physical Ed, Economics, Psychology</div>
+                          <div className="p-2 bg-slate-50 rounded"><strong>Coaching Benefit:</strong> {AGA_DATA.school.uspHindi}</div>
                         </div>
                       </div>
                       <button
@@ -322,12 +378,12 @@ export default function Home() {
                     <div className="h-full bg-white rounded-2xl p-6 border-2 border-gold-400 shadow-sm flex flex-col justify-between card-glow">
                       <div>
                         <span className="px-3 py-1 bg-gold-500 text-navy-950 text-xs font-bold rounded-full">Commerce Stream</span>
-                        <h3 className="text-lg font-bold text-navy-800 font-heading mt-3">Business &amp; Finance</h3>
-                        <p className="text-xs text-slate-600 mt-1 mb-4">Focus on chartered accountancy foundations, fintech, and CUET.</p>
+                        <h3 className="text-lg font-bold text-navy-800 font-heading mt-3">Business &amp; Economics</h3>
+                        <p className="text-xs text-slate-600 mt-1 mb-4">Strong foundations in Accountancy, Business Studies &amp; CUET preparation.</p>
                         <div className="space-y-2 text-xs text-slate-700">
                           <div className="p-2 bg-slate-50 rounded"><strong>Core:</strong> English Core, Accountancy, Business Studies</div>
-                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 1:</strong> Economics or Applied Mathematics</div>
-                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 2:</strong> Informatics Practices, Entrepreneurship, Fine Arts</div>
+                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 1:</strong> Economics or Mathematics</div>
+                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 2:</strong> Hindi / Physical Ed / Informatics</div>
                         </div>
                       </div>
                       <button
@@ -344,12 +400,12 @@ export default function Home() {
                     <div className="h-full bg-white rounded-2xl p-6 border-2 border-slate-300 shadow-sm flex flex-col justify-between card-glow">
                       <div>
                         <span className="px-3 py-1 bg-slate-800 text-white text-xs font-bold rounded-full">Humanities Stream</span>
-                        <h3 className="text-lg font-bold text-navy-800 font-heading mt-3">Liberal Arts &amp; Law</h3>
-                        <p className="text-xs text-slate-600 mt-1 mb-4">Focused preparation for CLAT, civil services, design, and journalism.</p>
+                        <h3 className="text-lg font-bold text-navy-800 font-heading mt-3">Liberal Arts &amp; Civics</h3>
+                        <p className="text-xs text-slate-600 mt-1 mb-4">Preparedness for civil services aptitude, CUET, law &amp; humanities careers.</p>
                         <div className="space-y-2 text-xs text-slate-700">
-                          <div className="p-2 bg-slate-50 rounded"><strong>Core:</strong> English Core, Political Science, History</div>
-                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 1:</strong> Psychology, Geography or Sociology</div>
-                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 2:</strong> Legal Studies, Economics, Mass Media, Hindi Core</div>
+                          <div className="p-2 bg-slate-50 rounded"><strong>Core:</strong> English Core, Political Science, Geography</div>
+                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 1:</strong> History or Economics</div>
+                          <div className="p-2 bg-slate-50 rounded"><strong>Elective 2:</strong> Hindi Core, Physical Education</div>
                         </div>
                       </div>
                       <button
@@ -368,27 +424,29 @@ export default function Home() {
                 <div className="bg-navy-950 text-white rounded-3xl p-8 sm:p-12 border border-gold-500/20">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Next-Gen Learning</span>
-                      <h2 className="text-2xl sm:text-3xl font-extrabold font-heading mt-2">STREAM &amp; AI Curriculum</h2>
+                      <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Integrated Learning Advantage</span>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold font-heading mt-2">
+                        {AGA_DATA.school.uspHindi}
+                      </h2>
                       <p className="text-slate-300 text-sm mt-3 leading-relaxed">
-                        RMS World School features a dedicated Innovation Hub and NVIDIA AI learning modules starting from Grade VI. Students build real-world IoT solutions, learn Python syntax, and interact with machine vision tools.
+                        RMS Group eliminates separate evening coaching hassles by uniting NCERT CBSE Board mastery and RMS Career Line Coaching inside regular academic hours—supported by hostel facilities at Sulkha and GPS buses across all routes.
                       </p>
                       <div className="grid grid-cols-2 gap-4 mt-6 text-xs">
                         <div className="p-3 bg-navy-900 rounded-lg border border-navy-800">
-                          <span className="text-gold-400 font-bold block">3D Prototyping</span>
-                          <span className="text-slate-400">Dual extrusion FDM printers for CAD models</span>
+                          <span className="text-gold-400 font-bold block">Single Fee Structure</span>
+                          <span className="text-slate-400">School + Competitive Coaching combined</span>
                         </div>
                         <div className="p-3 bg-navy-900 rounded-lg border border-navy-800">
-                          <span className="text-gold-400 font-bold block">Python &amp; ML</span>
-                          <span className="text-slate-400">Algorithmic thinking and data science</span>
+                          <span className="text-gold-400 font-bold block">Hostel &amp; GPS Transport</span>
+                          <span className="text-slate-400">Day &amp; Residential flexibility</span>
                         </div>
                       </div>
                     </div>
-                    <div className="rounded-2xl overflow-hidden shadow-2xl">
+                    <div className="rounded-2xl overflow-hidden shadow-2xl bg-white p-2 border border-gold-400/50">
                       <img
-                        src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
-                        alt="STREAM Lab"
-                        className="w-full h-72 object-cover"
+                        src="/images/rms-campus-collage.jpg"
+                        alt="RMS Public School Campus Activities and Integrated Single Fee Program"
+                        className="w-full h-72 object-contain rounded-xl"
                       />
                     </div>
                   </div>
@@ -404,11 +462,14 @@ export default function Home() {
         {currentView === 'admissions' && (
           <div>
             <div className="bg-navy-900 text-white py-16">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Academic Session 2027-28</span>
-                <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">Admissions &amp; Fee Transparency</h1>
-                <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-                  Simple 4-step admission process, transparent annual fee estimator in Indian Rupees (₹), and instant online application enquiry at RMS World School.
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{AGA_DATA.school.uspHindi} • {AGA_DATA.school.uspEnglish}</span>
+                </div>
+                <h1 className="text-3xl sm:text-5xl font-extrabold font-heading">Admissions &amp; Fee Transparency</h1>
+                <p className="text-slate-300 text-sm sm:text-base max-w-2xl">
+                  Admissions open for Nursery to Class XII across all 4 RMS Campuses. Up to 100% Fee Concession via Admission-cum-Scholarship Test on Sunday, 10 Jan 2027.
                 </p>
               </div>
             </div>
@@ -424,10 +485,10 @@ export default function Home() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {[
-                    { step: '1', title: 'Online Registration', desc: 'Submit the online enquiry form below or visit the admissions office to register for the candidate reference ID.', isGold: false },
-                    { step: '2', title: 'Campus Interaction', desc: 'Informal interaction for Pre-Primary; diagnostic aptitude evaluation in English, Math & Science for Grades I to XI.', isGold: false },
-                    { step: '3', title: 'Document Verification', desc: "Verification of child's birth certificate, previous school report cards, Transfer Certificate (TC), and residence proof.", isGold: false },
-                    { step: '4', title: 'Seat Offer & Fee Deposit', desc: 'Formal admission offer letter issued via email; admission confirmed upon deposit of first quarter fee.', isGold: true },
+                    { step: '1', title: 'Select Your Campus', desc: 'Choose among RMS Little Blossom (Sec 4), RMS Public School (Dharuhera), RMS World School (Sulkha), or RMS Career Line.', isGold: false },
+                    { step: '2', title: 'Scholarship Test / Interaction', desc: 'Appear for the 10 Jan 2027 Scholarship Test (up to 100% fee concession) or campus interaction.', isGold: false },
+                    { step: '3', title: 'Document Verification', desc: "Submit birth certificate, previous school report cards, Transfer Certificate (TC), and residence details.", isGold: false },
+                    { step: '4', title: 'Single Fee Enrolment', desc: 'Confirm admission under the School + Coaching single fee structure with optional hostel or GPS bus.', isGold: true },
                   ].map((s, idx) => (
                     <RevealOnScroll key={s.step} delay={idx * 75} variant="fade-up">
                       <div className="h-full p-6 bg-slate-50 rounded-2xl border border-slate-200 card-glow">
@@ -442,9 +503,14 @@ export default function Home() {
                 </div>
               </div>
 
+              <CampusBranches onApplyToCampus={handleApplyToCampus} />
+
               <FeeEstimator onApplyWithGrade={handleApplyWithGrade} />
 
-              <AdmissionEnquiryForm initialGrade={enquiryGrade} />
+              <AdmissionEnquiryForm
+                initialGrade={enquiryGrade}
+                initialCampus={preferredCampus}
+              />
             </div>
           </div>
         )}
@@ -456,10 +522,10 @@ export default function Home() {
           <div>
             <div className="bg-navy-900 text-white py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Visual Experience</span>
-                <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">Campus &amp; Photo Gallery</h1>
+                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Events, Honours &amp; Campus Life</span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">Campus &amp; Events Gallery</h1>
                 <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-                  Explore our state-of-the-art facilities, laboratories, sporting complexes, and vibrant cultural events at Sulkha (Haryana).
+                  Browse our real 2027 events, Bal Bhawan student achievements, Bharat Shiksha Ratan honour, and classroom celebrations across RMS Group.
                 </p>
               </div>
             </div>
@@ -480,11 +546,11 @@ export default function Home() {
                 <div className="flex items-center gap-2 text-xs font-semibold text-gold-400 uppercase tracking-wider">
                   <span>Regulatory Compliance</span>
                   <span>•</span>
-                  <span>CBSE Norms &amp; Curriculum (Appendix-IX)</span>
+                  <span>CBSE Affiliation No. {AGA_DATA.school.affiliationNo}</span>
                 </div>
                 <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">Mandatory Public Disclosure</h1>
                 <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-                  In compliance with CBSE Circular guidelines, RMS World School makes all statutory certificates, academic results, and trust documentation publicly available.
+                  Public disclosure of institutional affiliation (No. {AGA_DATA.school.affiliationNo}), leadership under Mr. Surender Singh, and statutory safety certificates.
                 </p>
               </div>
             </div>
@@ -503,13 +569,13 @@ export default function Home() {
             <div className="bg-navy-900 text-white py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <span className="text-xs font-bold uppercase tracking-wider text-gold-400">
-                  Walk-In Drive • Sunday, 6th December 2026
+                  RMS Group Faculty Recruitment • CBSE Norms
                 </span>
                 <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">
                   Careers &amp; Faculty Recruitment
                 </h1>
                 <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-                  Join RMS World School at 11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana). Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms.
+                  Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms. Pre-register online or call +91 9728035202 / +91 7988720175.
                 </p>
               </div>
             </div>
@@ -525,10 +591,10 @@ export default function Home() {
           <div>
             <div className="bg-navy-900 text-white py-16">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Visit Sulkha Campus (Haryana)</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Rewari • Sulkha • Dharuhera</span>
                 <h1 className="text-3xl sm:text-5xl font-extrabold font-heading mt-2">Connect With Us</h1>
                 <p className="text-slate-300 text-sm sm:text-base max-w-2xl mt-3">
-                  Schedule an in-person campus tour at 11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana), or reach us at +91 9728035202 / +91 7988720175.
+                  Schedule a visit to our Sulkha Hostel campus, Dharuhera CBSE campus, or Sector 4 Rewari branches. Helpline: +91 9728035202 / +91 7988720175.
                 </p>
               </div>
             </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Video, CheckCircle2, Briefcase, Maximize2, X, MapPin } from 'lucide-react';
+import { ArrowRight, Video, CheckCircle2, Briefcase, Maximize2, X, MapPin, Sparkles } from 'lucide-react';
 import { AGA_DATA } from '@/data/academyData';
 import { RevealOnScroll } from './RevealOnScroll';
 
@@ -22,11 +22,11 @@ export function Hero({ onNavigate }) {
     <section className="relative bg-navy-950 text-white min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden group/hero">
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=80"
-          alt="RMS World School Campus Backdrop"
-          className="w-full h-full object-cover object-center opacity-25 transform scale-105 group-hover/hero:scale-110 transition-transform duration-[2000ms] ease-out"
+          src="/images/rms-campus-collage.jpg"
+          alt="RMS Group of Institutions Campus Life Backdrop"
+          className="w-full h-full object-cover object-center opacity-20 transform scale-105 group-hover/hero:scale-110 transition-transform duration-[2000ms] ease-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/92 to-navy-900/70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/92 to-navy-900/75" />
         <div className="absolute inset-0 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:28px_28px] opacity-15" />
       </div>
 
@@ -37,7 +37,7 @@ export function Hero({ onNavigate }) {
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-semibold backdrop-blur-sm">
                   <span className="w-2 h-2 rounded-full bg-gold-400" />
-                  {AGA_DATA.school.board} • Sulkha (Haryana)
+                  CBSE Affiliation No: {AGA_DATA.school.affiliationNo}
                 </div>
 
                 <button
@@ -46,24 +46,34 @@ export function Hero({ onNavigate }) {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-navy-800/90 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/40 text-xs font-bold transition-all shadow-sm"
                 >
                   <Briefcase className="w-3.5 h-3.5" />
-                  <span>Faculty Walk-In: 6th Dec</span>
+                  <span>Faculty Careers Open</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
             </RevealOnScroll>
 
-            <RevealOnScroll variant="fade-up" delay={80}>
+            {/* Key USP Highlight Ribbon */}
+            <RevealOnScroll variant="fade-up" delay={50}>
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 shadow-lg border border-gold-300">
+                <Sparkles className="w-4 h-4 flex-shrink-0" />
+                <span className="text-xs sm:text-sm font-extrabold tracking-tight">
+                  {AGA_DATA.school.uspHindi} <span className="font-semibold opacity-90">({AGA_DATA.school.uspEnglish})</span>
+                </span>
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll variant="fade-up" delay={100}>
               <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight font-heading leading-tight text-white">
-                Nurturing Curiosity,<br />
+                We Prepare Students For Life,{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500">
-                  Shaping Character
+                  Not Just For Tests.
                 </span>
               </h1>
             </RevealOnScroll>
 
             <RevealOnScroll variant="fade-up" delay={160}>
               <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed font-normal">
-                Welcome to <strong className="text-white">RMS World School</strong>, located at <strong className="text-gold-300">11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana)</strong>. Our green smart campus integrates CBSE Norms &amp; Curriculum, NEP 2020 experiential learning, STREAM robotics innovation, and timeless Indian values.
+                <strong className="text-white">RMS Group of Institutions</strong> brings together CBSE excellence (Aff. No. 530672), integrated Career Line Coaching, and residential hostel care across <strong className="text-gold-300">Rewari (Sec. 4), Sulkha &amp; Dharuhera</strong> under the leadership of <strong className="text-white">Mr. Surender Singh</strong>.
               </p>
             </RevealOnScroll>
 
@@ -74,7 +84,7 @@ export function Hero({ onNavigate }) {
                   onClick={() => onNavigate('admissions')}
                   className="px-7 py-3.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-navy-950 font-bold rounded-xl shadow-lg hover:shadow-gold-500/30 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm sm:text-base"
                 >
-                  <span>Start 2027-28 Application</span>
+                  <span>Apply for 2027-28</span>
                   <ArrowRight className="w-5 h-5" />
                 </button>
 
@@ -84,7 +94,7 @@ export function Hero({ onNavigate }) {
                   className="px-7 py-3.5 bg-navy-800/80 hover:bg-navy-800 text-white font-semibold rounded-xl border border-navy-600 hover:border-gold-400 transition-all duration-200 flex items-center justify-center gap-2 text-sm sm:text-base backdrop-blur-sm"
                 >
                   <Video className="w-5 h-5 text-gold-400" />
-                  <span>Explore Campus Facilities</span>
+                  <span>Explore Campus Gallery</span>
                 </button>
               </div>
             </RevealOnScroll>
@@ -93,21 +103,21 @@ export function Hero({ onNavigate }) {
               <div className="pt-3 flex items-center gap-5 text-xs text-slate-300 flex-wrap">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>100% CBSE Pass Record</span>
+                  <span>{AGA_DATA.school.transportHighlight}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>15:1 Student-Teacher Ratio</span>
+                  <span>Hostel Facility at Sulkha</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Air-Conditioned GPS Fleet</span>
+                  <span>Nursery to XII (All Streams)</span>
                 </div>
               </div>
             </RevealOnScroll>
           </div>
 
-          {/* Right Column: Prominent Framed School Main Image + Compact Admissions Desk Card */}
+          {/* Right Column: Prominent Framed School Main Image + Compact Admissions & Scholarship Bar */}
           <div className="lg:col-span-6">
             <RevealOnScroll variant="scale" delay={140}>
               <div className="relative max-w-xl mx-auto">
@@ -135,7 +145,7 @@ export function Hero({ onNavigate }) {
                     <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-950/85 border border-gold-400/50 text-gold-300 text-[11px] font-bold backdrop-blur-md shadow">
                         <MapPin className="w-3 h-3 text-gold-400" />
-                        Main Assembly Hall • Sulkha, Rewari
+                        RMS World School • Sulkha, Rewari
                       </span>
 
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-500 text-navy-950 text-[11px] font-bold shadow opacity-90 group-hover/img:opacity-100 transition-opacity">
@@ -145,32 +155,34 @@ export function Hero({ onNavigate }) {
                     </div>
                   </div>
 
-                  {/* Compact Unified Admissions Desk Info Bar */}
+                  {/* Compact Unified Admissions & Scholarship Test Summary */}
                   <div className="p-5 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2">
                         <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                         <span className="text-xs font-bold uppercase tracking-wider text-gold-400">
-                          Admissions Desk 2027-28 • Nursery to Grade XII
+                          Admissions &amp; Scholarship Test 2027
                         </span>
                       </div>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-navy-800 text-slate-300 border border-navy-700">
-                        Phase 1 Active
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-navy-800 text-gold-300 border border-gold-500/30">
+                        CBSE Aff. 530672
                       </span>
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 bg-navy-950/80 p-3 rounded-xl border border-navy-800 text-[11px] text-center">
                       <div className="px-1">
-                        <span className="text-slate-400 block">Merit Test</span>
-                        <span className="text-gold-300 font-bold">12 Dec 2026</span>
+                        <span className="text-slate-400 block">Scholarship Test</span>
+                        <span className="text-gold-300 font-bold">10 Jan 2027</span>
                       </div>
                       <div className="px-1 border-x border-navy-800">
-                        <span className="text-slate-400 block">Visit Hours</span>
-                        <span className="text-white font-bold">9 AM - 2 PM</span>
+                        <span className="text-slate-400 block">Concession</span>
+                        <span className="text-white font-bold">Up to 100%</span>
                       </div>
                       <div className="px-1">
                         <span className="text-slate-400 block">Helpline</span>
-                        <span className="text-emerald-400 font-bold">9728035202</span>
+                        <a href="tel:+919728035202" className="text-emerald-400 font-bold hover:underline">
+                          9728035202
+                        </a>
                       </div>
                     </div>
 
@@ -187,7 +199,7 @@ export function Hero({ onNavigate }) {
                         onClick={() => onNavigate('contact')}
                         className="py-2.5 px-4 bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold rounded-xl text-xs transition-colors border border-navy-700 text-center"
                       >
-                        Book Campus Tour
+                        Book Campus Visit
                       </button>
                     </div>
                   </div>
@@ -229,7 +241,7 @@ export function Hero({ onNavigate }) {
                 RMS World School — Main Assembly &amp; Welcome Stage
               </h3>
               <p className="text-xs text-slate-300 mt-1">
-                11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Haryana) • Nursery to Grade XII (All Streams)
+                11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari • Nursery to XII (Hostel Available)
               </p>
             </div>
           </div>

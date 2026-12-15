@@ -33,7 +33,7 @@ export function TestimonialsCarousel() {
         <div className="relative z-10 max-w-4xl mx-auto">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Voices of Trust</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-gold-400">Parent Voices</span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-heading mt-1">What Our Parents Say</h3>
             </div>
 
@@ -57,7 +57,7 @@ export function TestimonialsCarousel() {
             </div>
           </div>
 
-          <div className="min-h-[140px] flex flex-col justify-center">
+          <div className="min-h-[120px] flex flex-col justify-center">
             <p className="text-base sm:text-xl text-slate-200 italic leading-relaxed font-light">
               &ldquo;{item.quote}&rdquo;
             </p>
@@ -65,11 +65,13 @@ export function TestimonialsCarousel() {
 
           <div className="mt-8 pt-6 border-t border-navy-700/80 flex items-center justify-between flex-wrap gap-4">
             <div className="flex items-center gap-4">
-              <img
-                src={item.avatar}
-                alt={item.author}
-                className="w-14 h-14 rounded-full object-cover border-2 border-gold-400 shadow"
-              />
+              <div className="w-16 h-16 rounded-xl overflow-hidden bg-navy-950 border-2 border-gold-400 shadow flex-shrink-0 p-0.5">
+                <img
+                  src={item.avatar}
+                  alt={item.author}
+                  className="w-full h-full object-contain rounded-lg"
+                />
+              </div>
               <div>
                 <h4 className="text-base font-bold text-white font-heading">{item.author}</h4>
                 <p className="text-xs text-gold-400 font-medium">{item.designation}</p>

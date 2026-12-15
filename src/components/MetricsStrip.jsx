@@ -5,10 +5,10 @@ import { RevealOnScroll } from './RevealOnScroll';
 
 export function MetricsStrip() {
   const metrics = [
-    { value: '28+', label: 'Years of Academic Excellence', sub: 'Empowering leaders since 1998', isGold: false },
-    { value: '15:1', label: 'Student-Teacher Ratio', sub: 'Individualized pastoral attention', isGold: true },
-    { value: '100%', label: 'CBSE Board Pass Record', sub: '88.4% School Aggregate (2026)', isGold: false },
-    { value: '18-Acre', label: 'Green & Smart Campus', sub: 'Olympic pool, STREAM & AI labs', isGold: true },
+    { value: '530672', label: 'CBSE Affiliation No.', sub: 'Senior Secondary • Nursery to XII', isGold: false },
+    { value: '4', label: 'RMS Campuses & Coaching', sub: 'Sulkha, Dharuhera & Sec. 4 Rewari', isGold: true },
+    { value: '100%', label: 'Max Fee Scholarship', sub: 'Scholarship Test on 10 Jan 2027', isGold: false },
+    { value: 'GPS Bus', label: 'Available on All Routes', sub: 'Plus Hostel Facility at Sulkha', isGold: true },
   ];
 
   return (
@@ -18,7 +18,7 @@ export function MetricsStrip() {
           {metrics.map((m, idx) => (
             <RevealOnScroll key={idx} delay={idx * 80} variant="fade-up">
               <div className={`flex flex-col items-center text-center px-4 ${idx > 1 ? 'pt-6 lg:pt-0' : ''}`}>
-                <span className={`text-4xl sm:text-5xl font-extrabold font-heading tracking-tight ${m.isGold ? 'text-gold-500' : 'text-navy-800'}`}>
+                <span className={`text-3xl sm:text-5xl font-extrabold font-heading tracking-tight ${m.isGold ? 'text-gold-500' : 'text-navy-800'}`}>
                   {m.value}
                 </span>
                 <span className="text-sm font-bold text-slate-800 mt-2">{m.label}</span>

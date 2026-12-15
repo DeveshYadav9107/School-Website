@@ -2,13 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { useToast } from '@/context/ToastContext';
-import { Check, Printer } from 'lucide-react';
+import { AGA_DATA } from '@/data/academyData';
+import { Check, Printer, Sparkles } from 'lucide-react';
 import { RevealOnScroll } from './RevealOnScroll';
 
-export function AdmissionEnquiryForm({ initialGrade = '' }) {
+export function AdmissionEnquiryForm({ initialGrade = '', initialCampus = '' }) {
   const { showToast } = useToast();
   const [studentName, setStudentName] = useState('');
   const [dob, setDob] = useState('');
+  const [campus, setCampus] = useState(initialCampus || AGA_DATA.campuses[2].selectValue);
   const [grade, setGrade] = useState(initialGrade || '');
   const [parentName, setParentName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -21,10 +23,14 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
     if (initialGrade) setGrade(initialGrade);
   }, [initialGrade]);
 
+  useEffect(() => {
+    if (initialCampus) setCampus(initialCampus);
+  }, [initialCampus]);
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!studentName || !dob || !grade || !parentName || !mobile || !email) {
+    if (!studentName || !dob || !campus || !grade || !parentName || !mobile || !email) {
       showToast('Please fill all mandatory fields marked with an asterisk (*).', 'error');
       return;
     }
@@ -63,6 +69,7 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
       refNumber: ref,
       studentName,
       dob,
+      campus,
       grade: gradeLabels[grade] || grade,
       parentName,
       mobile: '+91 ' + cleanMobile,
@@ -78,22 +85,44 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
     setArea('');
     setComments('');
 
-    showToast(`Application submitted successfully! Ref: ${ref}`, 'success');
+    showToast(`Application submitted successfully for ${campus}! Ref: ${ref}`, 'success');
   };
 
   return (
     <RevealOnScroll variant="fade-up">
       <div id="admission-form-card" className="bg-white rounded-3xl p-6 sm:p-12 border border-slate-200 shadow-sm card-glow">
-        <div className="max-w-2xl mx-auto text-center mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-gold-600">Online Enrolment</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-800 font-heading mt-1">Admission Enquiry Form 2027-28</h2>
-          <p className="text-slate-600 text-xs sm:text-sm mt-1">
-            Fill in your child&apos;s particulars to receive a confirmed Application Reference ID and schedule a campus meeting at RMS World School.
+        <div className="max-w-2xl mx-auto text-center mb-8 space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{AGA_DATA.school.uspHindi} • Admissions Open 2027-28</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-navy-800 font-heading mt-1">
+            Online Admission &amp; Event Enquiry Form
+          </h2>
+          <p className="text-slate-600 text-xs sm:text-sm">
+            Select your preferred RMS campus below to receive an instant Application Reference ID. {AGA_DATA.school.transportHighlight}.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="max-w-4xl mx-auto space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="md:col-span-2">
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Select Preferred Campus *</label>
+              <select
+                required
+                value={campus}
+                onChange={(e) => setCampus(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border-2 border-navy-200 bg-navy-50/40 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800 transition-all"
+              >
+                <option value="">-- Choose Preferred RMS Branch --</option>
+                {AGA_DATA.campuses.map((c) => (
+                  <option key={c.id} value={c.selectValue}>
+                    {c.selectValue} ({c.highlightBadge})
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">Student Full Name *</label>
               <input
@@ -101,7 +130,7 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
                 required
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
-                placeholder="e.g. Aarav Sharma"
+                placeholder="e.g. Mudit Yadav"
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 transition-all"
               />
             </div>
@@ -129,8 +158,8 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
                 <option value="nursery">Foundational: Nursery / LKG / UKG</option>
                 <option value="primary">Grades I to V</option>
                 <option value="middle">Grades VI to VIII</option>
-                <option value="secondary">Grades IX &amp; X</option>
-                <option value="senior_science">Grade XI - Science Stream</option>
+                <option value="secondary">Grades IX &amp; X (School + Coaching)</option>
+                <option value="senior_science">Grade XI - Science Stream (School + Coaching)</option>
                 <option value="senior_commerce_hum">Grade XI - Commerce / Humanities</option>
               </select>
             </div>
@@ -142,7 +171,7 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
                 required
                 value={parentName}
                 onChange={(e) => setParentName(e.target.value)}
-                placeholder="e.g. Dr. Vikramaditya Sharma"
+                placeholder="e.g. Rajesh Kumar"
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 transition-all"
               />
             </div>
@@ -176,23 +205,23 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Residential Area / City (Sulkha / Rewari / Shahjahanpur / Haryana)</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Residential Area / Village / Sector (Rewari / Dharuhera / Sulkha)</label>
               <input
                 type="text"
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
-                placeholder="e.g. Sulkha, Rewari-Shahjahanpur Road, Haryana"
+                placeholder="e.g. Sector 4, Rewari or Hari Nagar, Dharuhera"
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 transition-all"
               />
             </div>
 
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Any Specific Questions / Medical Needs / Sibling Details</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Enquiry Type (Admission / 10 Jan Scholarship Test / 03 Jan Talent Hunt / Hostel)</label>
               <textarea
                 rows={3}
                 value={comments}
                 onChange={(e) => setComments(e.target.value)}
-                placeholder="Tell us about your child's interests or questions regarding admission..."
+                placeholder="Mention if interested in Admission-cum-Scholarship Test 2027, Talent Hunt Program, Hostel facility, or GPS transport route..."
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 transition-all"
               />
             </div>
@@ -206,7 +235,7 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
               Submit Online Admission Enquiry
             </button>
             <p className="text-[11px] text-slate-500 mt-2">
-              Our Admissions Team (+91 9728035202 / +91 7988720175) will contact you within 24 business hours.
+              Direct Admissions Helpline: <a href="tel:+919728035202" className="font-bold text-navy-800">+91 9728035202</a> | <a href="tel:+917988720175" className="font-bold text-navy-800">+91 7988720175</a>
             </p>
           </div>
         </form>
@@ -219,27 +248,28 @@ export function AdmissionEnquiryForm({ initialGrade = '' }) {
                   <Check className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-bold text-navy-800 font-heading">Application Received Successfully!</h3>
-                <p className="text-xs text-slate-500 mt-1">Thank you for choosing RMS World School for your child.</p>
+                <p className="text-xs text-slate-500 mt-1">Thank you for choosing RMS Group of Institutions.</p>
               </div>
 
               <div className="p-6 space-y-4 text-xs overflow-y-auto flex-1 printable-area">
                 <div className="p-4 bg-navy-950 text-white rounded-xl text-center space-y-1">
                   <span className="text-[10px] uppercase font-bold text-gold-400 tracking-wider">Application Reference Number</span>
                   <div className="text-2xl font-extrabold font-mono text-gold-300 tracking-wider">{confirmation.refNumber}</div>
-                  <span className="text-[10px] text-slate-400">Please quote this reference for all admissions correspondence</span>
+                  <span className="text-[10px] text-slate-400">{AGA_DATA.school.uspHindi} • Affiliation No. {AGA_DATA.school.affiliationNo}</span>
                 </div>
 
                 <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-                  <div className="flex justify-between"><span className="text-slate-500">Student Name:</span><span className="font-bold text-slate-800">{confirmation.studentName}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Grade Applied:</span><span className="font-bold text-slate-800">{confirmation.grade}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Parent Name:</span><span className="font-bold text-slate-800">{confirmation.parentName}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Mobile:</span><span className="font-bold text-slate-800">{confirmation.mobile}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Email:</span><span className="font-bold text-slate-800">{confirmation.email}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Submission Date:</span><span className="font-bold text-slate-800">{confirmation.submissionDate}</span></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">Selected Campus:</span><span className="font-bold text-navy-800 text-right">{confirmation.campus}</span></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">Student Name:</span><span className="font-bold text-slate-800">{confirmation.studentName}</span></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">Grade Applied:</span><span className="font-bold text-slate-800">{confirmation.grade}</span></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">Parent Name:</span><span className="font-bold text-slate-800">{confirmation.parentName}</span></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">Mobile:</span><span className="font-bold text-slate-800">{confirmation.mobile}</span></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">Email:</span><span className="font-bold text-slate-800">{confirmation.email}</span></div>
+                  <div className="flex justify-between gap-2"><span className="text-slate-500">Submission Date:</span><span className="font-bold text-slate-800">{confirmation.submissionDate}</span></div>
                 </div>
 
                 <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-amber-900 text-[11px] leading-relaxed">
-                  <strong>Next Steps:</strong> An admissions coordinator from RMS World School (11th Milestone, Rewari-Shahjahanpur Road, Sulkha) will contact you within 24 working hours to schedule the interaction.
+                  <strong>Next Steps:</strong> Our Admissions Coordinator will contact you shortly. For immediate assistance call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong>.
                 </div>
               </div>
 
