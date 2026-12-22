@@ -4,16 +4,20 @@
 
 :root {
   --brand-navy: #0B2545;
-  --brand-navy-dark: #071A33;
+  --brand-navy-ink: #071A33;
+  --brand-navy-dark: #041021;
   --brand-gold: #C5A059;
   --brand-gold-light: #EEDBB2;
+  --brand-gold-ink: #85662D;
   --brand-gold-hover: #A8843F;
   --brand-slate: #F8FAFC;
   --text-charcoal: #1E293B;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
+  overflow-x: clip;
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   color: var(--text-charcoal);
   background-color: #FFFFFF;
@@ -22,6 +26,14 @@ html {
 h1, h2, h3, h4, h5, h6, .font-heading {
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Instant keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 2px;
 }
 
 /* Custom Scrollbar */
@@ -69,7 +81,8 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  body {
     scroll-behavior: auto;
   }
   .card-glow:hover {

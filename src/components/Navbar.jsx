@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Emblem } from './Emblem';
 import { Phone, Mail, Menu, X, MapPin, Clock } from 'lucide-react';
 import { AGA_DATA } from '@/data/academyData';
@@ -8,14 +8,59 @@ import { AGA_DATA } from '@/data/academyData';
 export function Navbar({ activeSection = 'top', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [surfaceTheme, setSurfaceTheme] = useState('dark');
+  const navRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24);
+    let rafId = null;
+
+    const evaluateNavAppearance = () => {
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 24);
+
+      const navEl = navRef.current;
+      if (!navEl) return;
+
+      const navRect = navEl.getBoundingClientRect();
+      // Sample just behind the center of the sticky navbar
+      const probeY = navRect.top + navRect.height * 0.5;
+      const surfaceNodes = document.querySelectorAll('[data-nav-surface]');
+
+      let detected = 'dark';
+
+      // When navbar is above the main flow (y=0 over top header/hero transition), keep dark chrome
+      if (scrollY <= 36) {
+        detected = 'dark';
+      } else {
+        for (let i = 0; i < surfaceNodes.length; i += 1) {
+          const rect = surfaceNodes[i].getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom >= probeY) {
+            detected = surfaceNodes[i].getAttribute('data-nav-surface') || 'light';
+            break;
+          }
+        }
+      }
+
+      setSurfaceTheme(detected);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const handleScrollOrResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        evaluateNavAppearance();
+      });
+    };
+
+    evaluateNavAppearance();
+    window.addEventListener('scroll', handleScrollOrResize, { passive: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
+    };
   }, []);
 
   const navLinks = [
@@ -24,7 +69,7 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
     { id: 'academics', label: 'Academics' },
     { id: 'media', label: 'Media' },
     { id: 'events', label: 'Events' },
-    { id: 'careers', label: 'Careers', isFeatured: true },
+    { id: 'careers', label: 'Careers' },
     { id: 'disclosure', label: 'Disclosure' },
   ];
 
@@ -33,14 +78,36 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
     setMobileMenuOpen(false);
   };
 
+  const isLightSurface = isScrolled && surfaceTheme === 'light';
+
+  // Adaptive frosted glass shell colors + guaranteed contrast typography
+  const navShellClasses = isLightSurface
+    ? 'bg-white/80 backdrop-blur-xl backdrop-saturate-150 border-navy-900/10 text-navy-900 shadow-[0_8px_30px_-8px_rgba(11,37,69,0.14)]'
+    : isScrolled
+    ? 'bg-navy-950/80 backdrop-blur-xl backdrop-saturate-150 border-gold-400/25 text-white shadow-xl'
+    : 'bg-navy-800 border-navy-700/60 text-white shadow-lg';
+
+  const brandTitleClass = isLightSurface
+    ? 'text-navy-900 group-hover:text-navy-700'
+    : 'text-white group-hover:text-gold-300';
+
+  const brandTaglineClass = isLightSurface ? 'text-gold-700' : 'text-gold-300';
+
+  const visitButtonClass = isLightSurface
+    ? 'bg-navy-800 hover:bg-navy-900 text-gold-300 border border-gold-500/40 shadow-sm'
+    : 'bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 border border-gold-300/60 shadow-md';
+
+  const mobileMenuBtnClass = isLightSurface
+    ? 'text-navy-900 hover:bg-navy-900/10'
+    : 'text-slate-200 hover:text-white hover:bg-navy-700';
+
   return (
     <>
-      {/* 1. TOP UTILITY STRIP (Pure Landing Mode — Zero Login Buttons) */}
+      {/* 1. TOP UTILITY STRIP */}
       <header className="w-full bg-navy-950 text-slate-300 text-xs border-b border-navy-800/80 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col md:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-3 flex-wrap justify-center md:justify-start">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400 font-semibold border border-gold-500/30">
-              <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 font-semibold border border-gold-500/30">
               Admissions Open 2027-28 (Nursery to XII)
             </span>
             <span className="hidden sm:inline text-slate-500">|</span>
@@ -50,18 +117,18 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
           </div>
 
           <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
-            <a href="tel:+919728035202" className="hover:text-gold-400 transition-colors flex items-center gap-1 font-medium">
-              <Phone className="w-3.5 h-3.5 text-gold-500" />
+            <a href="tel:+919728035202" className="hover:text-gold-300 transition-colors flex items-center gap-1 font-medium">
+              <Phone className="w-3.5 h-3.5 text-gold-400" />
               <span>{AGA_DATA.school.phone}</span>
             </a>
             <span className="text-slate-600 hidden sm:inline">|</span>
-            <a href="tel:+917988720175" className="hover:text-gold-400 transition-colors flex items-center gap-1 font-medium">
-              <Phone className="w-3.5 h-3.5 text-gold-500" />
+            <a href="tel:+917988720175" className="hover:text-gold-300 transition-colors flex items-center gap-1 font-medium">
+              <Phone className="w-3.5 h-3.5 text-gold-400" />
               <span>{AGA_DATA.school.phoneAlt}</span>
             </a>
             <span className="text-slate-600 hidden lg:inline">|</span>
-            <a href={`mailto:${AGA_DATA.school.email}`} className="hover:text-gold-400 transition-colors hidden xl:flex items-center gap-1">
-              <Mail className="w-3.5 h-3.5 text-gold-500" />
+            <a href={`mailto:${AGA_DATA.school.email}`} className="hover:text-gold-300 transition-colors hidden xl:flex items-center gap-1">
+              <Mail className="w-3.5 h-3.5 text-gold-400" />
               <span>{AGA_DATA.school.email}</span>
             </a>
             <span className="text-slate-600 hidden lg:inline">|</span>
@@ -77,52 +144,58 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
         </div>
       </header>
 
-      {/* 2. STICKY MAIN NAVBAR WITH GLASSMORPHISM & SCROLLSPY */}
+      {/* 2. STICKY ADAPTIVE GLASSMORPHISM NAVBAR */}
       <nav
-        className={`sticky top-0 z-40 text-white border-b transition-all duration-300 ${
-          isScrolled
-            ? 'bg-navy-900/92 backdrop-blur-md shadow-xl border-gold-500/30'
-            : 'bg-navy-800 shadow-lg border-navy-700/60'
-        }`}
+        ref={navRef}
+        aria-label="Primary navigation"
+        className={`sticky top-0 z-40 border-b transition-[background-color,border-color,color,box-shadow] duration-200 ease-out ${navShellClasses}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-2">
+          <div className="flex items-center justify-between h-20 gap-3">
             <button
               type="button"
+              aria-label="RMS Group of Institutions Home"
               onClick={() => handleLinkClick('top')}
-              className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-gold-400 rounded-lg p-1 text-left flex-shrink-0"
+              className="flex items-center gap-3 group rounded-lg p-1 text-left flex-shrink-0"
             >
-              <div className="w-12 h-12 flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+              <div className="w-12 h-12 flex-shrink-0 group-hover:scale-105 transition-transform duration-200">
                 <Emblem className="w-12 h-12" />
               </div>
               <div className="flex flex-col">
-                <span className="text-base sm:text-xl font-extrabold tracking-tight text-white font-heading leading-tight group-hover:text-gold-400 transition-colors">
+                <span className={`text-base sm:text-xl font-extrabold tracking-tight font-heading leading-tight transition-colors duration-200 ${brandTitleClass}`}>
                   {AGA_DATA.school.groupName}
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-medium text-gold-400 tracking-wide">
+                <span className={`text-[10px] sm:text-[11px] font-semibold tracking-normal transition-colors duration-200 ${brandTaglineClass}`}>
                   {AGA_DATA.school.tagline}
                 </span>
               </div>
             </button>
 
-            <div className="hidden xl:flex items-center space-x-1 2xl:space-x-2">
+            <div className="hidden xl:flex items-center gap-1 2xl:gap-1.5">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
+                const linkStateClass = isLightSurface
+                  ? isActive
+                    ? 'text-navy-900 bg-navy-900/10'
+                    : 'text-slate-700 hover:text-navy-900 hover:bg-navy-900/5'
+                  : isActive
+                  ? 'text-gold-300 bg-white/10'
+                  : 'text-slate-200 hover:text-gold-300 hover:bg-white/10';
+
                 return (
                   <button
                     key={link.id}
                     type="button"
                     onClick={() => handleLinkClick(link.id)}
-                    className={`relative px-2.5 py-2 text-xs 2xl:text-sm font-medium transition-colors whitespace-nowrap hover:text-gold-400 flex items-center gap-1.5 ${
-                      isActive ? 'text-gold-400 font-semibold' : 'text-slate-200'
-                    }`}
+                    className={`relative px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-[color,background-color] duration-200 ${linkStateClass}`}
                   >
                     <span>{link.label}</span>
-                    {link.isFeatured && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
-                    )}
                     {isActive && (
-                      <span className="absolute bottom-0.5 inset-x-2.5 h-0.5 bg-gold-500 rounded-full" />
+                      <span
+                        className={`absolute bottom-1 inset-x-3 h-0.5 rounded-full ${
+                          isLightSurface ? 'bg-gold-600' : 'bg-gold-400'
+                        }`}
+                      />
                     )}
                   </button>
                 );
@@ -133,7 +206,7 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
               <button
                 type="button"
                 onClick={() => handleLinkClick('visit')}
-                className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-navy-950 font-bold rounded-lg shadow-md hover:shadow-gold-500/20 transition-all duration-200 transform hover:-translate-y-0.5 text-xs xl:text-sm whitespace-nowrap"
+                className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 font-bold rounded-lg transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 text-xs xl:text-sm whitespace-nowrap ${visitButtonClass}`}
               >
                 <MapPin className="w-4 h-4" />
                 <span>Visit School</span>
@@ -143,7 +216,7 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Toggle Navigation Menu"
-                className="xl:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-gold-400"
+                className={`xl:hidden p-2 rounded-lg transition-colors duration-200 ${mobileMenuBtnClass}`}
               >
                 <Menu className="w-6 h-6" />
               </button>
@@ -171,7 +244,7 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close Menu"
-                  className="p-2 text-slate-400 hover:text-white rounded-lg focus:outline-none"
+                  className="p-2 text-slate-400 hover:text-white rounded-lg"
                 >
                   <X className="w-6 h-6" />
                 </button>
@@ -181,10 +254,10 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
                 <button
                   type="button"
                   onClick={() => handleLinkClick('top')}
-                  className={`text-left py-2.5 px-3 rounded-lg text-sm font-semibold transition-colors ${
+                  className={`text-left py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
                     activeSection === 'top'
-                      ? 'bg-navy-800 text-gold-400'
-                      : 'text-slate-200 hover:bg-navy-800 hover:text-gold-400'
+                      ? 'bg-navy-800 text-gold-300'
+                      : 'text-slate-200 hover:bg-navy-800 hover:text-gold-300'
                   }`}
                 >
                   Home
@@ -194,14 +267,14 @@ export function Navbar({ activeSection = 'top', onNavigate }) {
                     key={link.id}
                     type="button"
                     onClick={() => handleLinkClick(link.id)}
-                    className={`text-left py-2.5 px-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-between ${
+                    className={`text-left py-2.5 px-3 rounded-lg text-sm font-medium transition-colors flex items-center justify-between ${
                       activeSection === link.id
-                        ? 'bg-navy-800 text-gold-400'
-                        : 'text-slate-200 hover:bg-navy-800 hover:text-gold-400'
+                        ? 'bg-navy-800 text-gold-300'
+                        : 'text-slate-200 hover:bg-navy-800 hover:text-gold-300'
                     }`}
                   >
                     <span>{link.label}</span>
-                    {link.isFeatured && (
+                    {link.id === 'careers' && (
                       <span className="px-2 py-0.5 text-[10px] rounded-full bg-gold-500 text-navy-950 font-bold">
                         Walk-In
                       </span>

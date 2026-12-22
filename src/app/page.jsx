@@ -89,7 +89,6 @@ export default function Home() {
       if (el) observer.observe(el);
     });
 
-    // Support direct hash visits (e.g. /#media or /#visit)
     const initialHash = window.location.hash.replace('#', '');
     if (initialHash && sectionIds.includes(initialHash) && initialHash !== 'top') {
       setTimeout(() => {
@@ -105,29 +104,36 @@ export default function Home() {
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="flex-1">
-        {/* 1. HERO SECTION */}
-        <Hero onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
+        {/* 1. HERO SECTION (Dark Surface) */}
+        <div data-nav-surface="dark">
+          <Hero onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
+        </div>
 
-        {/* 2. KEY METRICS STRIP */}
-        <MetricsStrip />
+        {/* 2. KEY METRICS STRIP (Light Surface) */}
+        <div data-nav-surface="light">
+          <MetricsStrip />
+        </div>
 
-        {/* 3. FACULTY RECRUITMENT HIGHLIGHT STRIP */}
-        <section className="bg-navy-900 border-b border-gold-500/30 text-white py-3.5">
+        {/* 3. FACULTY RECRUITMENT HIGHLIGHT STRIP (Warm Paper Surface - smooth transition into #about) */}
+        <section
+          data-nav-surface="light"
+          className="bg-gold-50 border-b border-gold-200 text-navy-950 py-3.5"
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
             <div className="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-500 text-navy-950 font-extrabold text-[11px] uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-800 text-gold-300 font-bold text-[11px] uppercase tracking-wider">
                 <Briefcase className="w-3.5 h-3.5" />
                 Faculty Recruitment
               </span>
-              <span className="text-slate-200 font-medium text-center sm:text-left">
+              <span className="text-navy-900 font-medium text-center sm:text-left">
                 Highly Energetic &amp; Well Experienced Faculty Required (Coaching, PGT, TGT, PRT, Mother Teacher &amp; Staff) —{' '}
-                <strong className="text-gold-300">Salary No Bar for Deserving Candidates</strong>
+                <strong className="text-navy-950">Salary No Bar for Deserving Candidates</strong>
               </span>
             </div>
             <button
               type="button"
               onClick={() => scrollToSection('careers')}
-              className="px-4 py-1.5 rounded-lg bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/50 font-bold text-xs transition-all flex items-center gap-1.5 flex-shrink-0"
+              className="px-4 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-xs transition-colors flex items-center gap-1.5 flex-shrink-0 shadow-sm"
             >
               <span>Walk-In Careers</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -136,13 +142,12 @@ export default function Home() {
         </section>
 
         {/* 4. ABOUT & LEADERSHIP SECTION (#about) */}
-        <section id="about" className="py-16 lg:py-24 bg-slate-50 scroll-mt-20">
+        <section id="about" data-nav-surface="light" className="py-16 lg:py-24 bg-slate-50 scroll-mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
             <RevealOnScroll variant="fade-up">
               <PrincipalWelcome onVisitCampus={handleVisitCampus} />
             </RevealOnScroll>
 
-            {/* Vision, Mission & Four Foundational Pillars */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <RevealOnScroll variant="fade-up" delay={0}>
                 <div className="h-full p-8 bg-white rounded-2xl border border-slate-200 card-glow">
@@ -189,10 +194,12 @@ export default function Home() {
         </section>
 
         {/* 5. OUR CAMPUSES & BRANCHES (#campuses) */}
-        <CampusBranches onVisitCampus={handleVisitCampus} />
+        <div data-nav-surface="light">
+          <CampusBranches onVisitCampus={handleVisitCampus} />
+        </div>
 
         {/* 6. ACADEMICS, STREAMS & INFORMATIONAL ADMISSIONS / FEE GUIDE (#academics) */}
-        <section id="academics" className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
+        <section id="academics" data-nav-surface="light" className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200 scroll-mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             <AcademicWings onVisitCampus={handleVisitCampus} />
 
@@ -321,10 +328,12 @@ export default function Home() {
         </section>
 
         {/* 7. CAMPUS MEDIA & VIDEO GALLERY (#media) */}
-        <CampusMediaGallery onVisitCampus={handleVisitCampus} />
+        <div data-nav-surface="light">
+          <CampusMediaGallery onVisitCampus={handleVisitCampus} />
+        </div>
 
         {/* 8. PILLARS, BAL BHAWAN STUDENT ACHIEVEMENT & PARENT TESTIMONIAL */}
-        <section className="py-16 lg:py-24 bg-white border-t border-slate-200">
+        <section data-nav-surface="light" className="py-16 lg:py-24 bg-white border-t border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FacilitiesShowcase onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
             <StudentAchievements onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
@@ -333,13 +342,17 @@ export default function Home() {
         </section>
 
         {/* 9. LIVE NOTICE BOARD & REAL 2027 FEATURED EVENTS (#events) */}
-        <NoticeBoardEvents onVisitCampus={handleVisitCampus} />
+        <div data-nav-surface="light">
+          <NoticeBoardEvents onVisitCampus={handleVisitCampus} />
+        </div>
 
         {/* 10. CAREERS / FACULTY RECRUITMENT SECTION (#careers) */}
-        <CareersRecruitment onVisitCampus={handleVisitCampus} />
+        <div data-nav-surface="light">
+          <CareersRecruitment onVisitCampus={handleVisitCampus} />
+        </div>
 
         {/* 11. CBSE MANDATORY PUBLIC DISCLOSURE (#disclosure) */}
-        <section id="disclosure" className="py-16 lg:py-24 bg-white border-t border-slate-200 scroll-mt-20">
+        <section id="disclosure" data-nav-surface="light" className="py-16 lg:py-24 bg-white border-t border-slate-200 scroll-mt-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <RevealOnScroll variant="fade-up">
               <div className="text-center max-w-3xl mx-auto space-y-2">
@@ -360,10 +373,12 @@ export default function Home() {
         </section>
 
         {/* 12. DEDICATED VISIT OUR CAMPUSES SECTION (#visit) */}
-        <VisitCampuses highlightedCampusId={highlightedCampusId} />
+        <div data-nav-surface="light">
+          <VisitCampuses highlightedCampusId={highlightedCampusId} />
+        </div>
 
         {/* FINAL GOLD CTA STRIP */}
-        <section className="bg-gradient-to-r from-gold-500 via-gold-600 to-amber-600 text-navy-950 py-12">
+        <section data-nav-surface="light" className="bg-gradient-to-r from-gold-500 via-gold-600 to-amber-600 text-navy-950 py-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left">
               <span className="inline-block px-3 py-0.5 rounded-full bg-navy-950 text-gold-400 text-xs font-extrabold mb-2">
@@ -396,7 +411,9 @@ export default function Home() {
         </section>
       </main>
 
-      <Footer onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
+      <div data-nav-surface="dark">
+        <Footer onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
+      </div>
 
       <ScrollToTopButton />
     </>
