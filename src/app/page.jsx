@@ -17,7 +17,6 @@ import { MandatoryDisclosure } from '@/components/MandatoryDisclosure';
 import { CareersRecruitment } from '@/components/CareersRecruitment';
 import { VisitCampuses } from '@/components/VisitCampuses';
 import { Footer } from '@/components/Footer';
-import { AdmissionsChatbot } from '@/components/AdmissionsChatbot';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { useToast } from '@/context/ToastContext';
@@ -398,8 +397,6 @@ export default function Home() {
       </main>
 
       <Footer onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
-
-      <AdmissionsChatbot />
 
       <ScrollToTopButton />
     </>

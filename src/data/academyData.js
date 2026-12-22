@@ -626,57 +626,6 @@ export const AGA_DATA = {
         "Bacteriological and chemical water purity report confirming clean drinking water and hygienic sanitation facilities across all campus blocks.",
     },
   ],
-
-  botKnowledge: [
-    {
-      keywords: ["campus", "branch", "branches", "school", "hostel", "little blossom", "dharuhera", "career line", "visit", "address", "location", "tour"],
-      question: "Which campuses are open for school visits?",
-      answer:
-        "<strong>RMS Group Visiting Hours: Monday – Saturday, 8:30 AM – 2:30 PM.</strong><br/>1. <strong>RMS Little Blossom School</strong> — Sector 4, Rewari<br/>2. <strong>RMS Public School</strong> — Hari Nagar, Dharuhera (CBSE Aff. No. 530672)<br/>3. <strong>RMS World School</strong> — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (<strong>Hostel Available</strong>)<br/>4. <strong>RMS Career Line Coaching</strong> — Sector 4, Rewari.<br/>Call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> or visit our campuses directly for admissions!",
-    },
-    {
-      keywords: ["scholarship", "test", "10 january", "concession", "talent hunt", "03 january", "event"],
-      question: "Tell me about the Scholarship Test & Talent Hunt 2027",
-      answer:
-        "• <strong>Admission-cum-Scholarship Test 2027:</strong> Sunday, <strong>10 January 2027</strong> at RMS World School, Sulkha — <strong>Up to 100% Fee Concession</strong> on basis of test (GPS Bus available on all routes).<br/>• <strong>Talent Hunt Program 2027:</strong> <strong>03 January 2027</strong> at RMS Little Blossom School, Sec. 4, Rewari (Sub-Junior, Junior &amp; Senior categories). Visit our campus office for details.",
-    },
-    {
-      keywords: ["principal", "director", "head", "surender", "leadership"],
-      question: "Who is the Principal / Director?",
-      answer:
-        "RMS Group of Schools is led by <strong>Mr. Surender Singh</strong> (Principal / Director), honoured with the Bharat Shiksha Ratan Samman by Union Minister Sh. Nitin Gadkari. Guiding ethos: <em>&ldquo;We prepare students for life, not just for tests.&rdquo;</em>",
-    },
-    {
-      keywords: ["career", "job", "vacancy", "faculty", "interview", "walk-in", "teacher", "recruit", "hiring"],
-      question: "How do I attend the Faculty Walk-In Interview?",
-      answer:
-        "<strong>RMS Group Faculty Recruitment:</strong><br/>• <strong>Openings:</strong> Coaching Faculty (All Subjects), PGT (Bio, Maths, Physics, Chem, Hindi, English, Acc, B.St, Eco, Pol. Sci, Geo), TGT &amp; Coordinator, PRT, Mother Teacher (LKG-2nd), Sports Coach, Art &amp; Craft, Music Teacher, Driver, Conductor &amp; Peon.<br/>• <strong>Note:</strong> Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms.<br/>Walk in with your CV at RMS World School, Sulkha or call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong>.",
-    },
-    {
-      keywords: ["fee", "fees", "coaching", "single fee", "cost", "structure", "installment", "एक ही फीस", "admission"],
-      question: "What is the 'School + Coaching in a Single Fee' model?",
-      answer:
-        "<strong>&ldquo;अब स्कूल और कोचिंग एक ही फीस में&rdquo;</strong> — At RMS Group of Institutions, CBSE board schooling and RMS Career Line competitive/foundation coaching are delivered seamlessly under one single fee structure. Check indicative fee tables on this page and visit any campus office (Mon–Sat, 8:30 AM – 2:30 PM) to complete admission.",
-    },
-    {
-      keywords: ["bus", "transport", "cab", "gps", "route", "van", "commute", "pickup"],
-      question: "Is GPS bus transport available?",
-      answer:
-        "Yes! <strong>GPS Bus Facility Available on All Routes</strong> covering Rewari, Sector 4, Sulkha, Dharuhera, Hari Nagar, Bawal, Shahjahanpur, and nearby corridors with trained drivers and conductors.",
-    },
-    {
-      keywords: ["timing", "timings", "hours", "school time", "schedule", "open"],
-      question: "What are the school and visiting timings?",
-      answer:
-        "• <strong>Pre-Primary (Nursery, LKG &amp; UKG):</strong> 08:30 AM to 12:45 PM<br/>• <strong>Classes I to XII (School + Integrated Coaching):</strong> 08:00 AM to 02:30 PM<br/>• <strong>Campus Visiting Hours (Office):</strong> Monday – Saturday, 08:30 AM to 02:30 PM.",
-    },
-    {
-      keywords: ["video", "videos", "media", "gallery", "photo", "photos"],
-      question: "Where can I watch Campus Videos?",
-      answer:
-        "Scroll up or click <strong>Media</strong> in the top menu to watch real campus videos and browse achievement posters &amp; campus photos cleanly inside our interactive lightboxes!",
-    },
-  ],
 };
 
 export const RMS_DATA = AGA_DATA;
