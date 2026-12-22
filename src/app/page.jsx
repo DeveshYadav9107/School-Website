@@ -17,7 +17,6 @@ import { MandatoryDisclosure } from '@/components/MandatoryDisclosure';
 import { CareersRecruitment } from '@/components/CareersRecruitment';
 import { VisitCampuses } from '@/components/VisitCampuses';
 import { Footer } from '@/components/Footer';
-import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { useToast } from '@/context/ToastContext';
 import { AGA_DATA } from '@/data/academyData';
@@ -414,8 +413,6 @@ export default function Home() {
       <div data-nav-surface="dark">
         <Footer onNavigate={scrollToSection} onVisitCampus={handleVisitCampus} />
       </div>
-
-      <ScrollToTopButton />
     </>
   );
 }
