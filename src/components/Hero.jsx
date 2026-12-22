@@ -5,7 +5,7 @@ import { ArrowRight, Video, CheckCircle2, Briefcase, Maximize2, X, MapPin, Spark
 import { AGA_DATA } from '@/data/academyData';
 import { RevealOnScroll } from './RevealOnScroll';
 
-export function Hero({ onNavigate }) {
+export function Hero({ onNavigate, onVisitCampus }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function Hero({ onNavigate }) {
   }, [lightboxOpen]);
 
   return (
-    <section className="relative bg-navy-950 text-white min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden group/hero">
+    <section id="top" className="relative bg-navy-950 text-white min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden group/hero">
       <div className="absolute inset-0 z-0">
         <img
           src="/images/rms-campus-collage.jpg"
@@ -42,11 +42,11 @@ export function Hero({ onNavigate }) {
 
                 <button
                   type="button"
-                  onClick={() => onNavigate('careers')}
+                  onClick={() => onNavigate && onNavigate('careers')}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-navy-800/90 hover:bg-gold-500 text-gold-300 hover:text-navy-950 border border-gold-400/40 text-xs font-bold transition-all shadow-sm"
                 >
                   <Briefcase className="w-3.5 h-3.5" />
-                  <span>Faculty Careers Open</span>
+                  <span>Faculty Walk-In Careers</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
@@ -81,20 +81,20 @@ export function Hero({ onNavigate }) {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
                 <button
                   type="button"
-                  onClick={() => onNavigate('admissions')}
+                  onClick={() => onNavigate && onNavigate('visit')}
                   className="px-7 py-3.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-navy-950 font-bold rounded-xl shadow-lg hover:shadow-gold-500/30 transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2 text-sm sm:text-base"
                 >
-                  <span>Apply for 2027-28</span>
-                  <ArrowRight className="w-5 h-5" />
+                  <MapPin className="w-5 h-5" />
+                  <span>Visit School</span>
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => onNavigate('gallery')}
+                  onClick={() => onNavigate && onNavigate('media')}
                   className="px-7 py-3.5 bg-navy-800/80 hover:bg-navy-800 text-white font-semibold rounded-xl border border-navy-600 hover:border-gold-400 transition-all duration-200 flex items-center justify-center gap-2 text-sm sm:text-base backdrop-blur-sm"
                 >
                   <Video className="w-5 h-5 text-gold-400" />
-                  <span>Explore Campus Gallery</span>
+                  <span>Campus Videos &amp; Media</span>
                 </button>
               </div>
             </RevealOnScroll>
@@ -117,7 +117,7 @@ export function Hero({ onNavigate }) {
             </RevealOnScroll>
           </div>
 
-          {/* Right Column: Prominent Framed School Main Image + Compact Admissions & Scholarship Bar */}
+          {/* Right Column: Prominent Framed School Main Image + Visit School Summary Card */}
           <div className="lg:col-span-6">
             <RevealOnScroll variant="scale" delay={140}>
               <div className="relative max-w-xl mx-auto">
@@ -155,7 +155,7 @@ export function Hero({ onNavigate }) {
                     </div>
                   </div>
 
-                  {/* Compact Unified Admissions & Scholarship Test Summary */}
+                  {/* Compact Admissions & Scholarship Desk Info Bar */}
                   <div className="p-5 sm:p-6 space-y-4">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2">
@@ -189,17 +189,18 @@ export function Hero({ onNavigate }) {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <button
                         type="button"
-                        onClick={() => onNavigate('admissions')}
-                        className="py-2.5 px-4 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-xl text-xs transition-colors text-center shadow"
+                        onClick={() => (onVisitCampus ? onVisitCampus('world-school') : onNavigate('visit'))}
+                        className="py-2.5 px-4 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-xl text-xs transition-colors text-center shadow flex items-center justify-center gap-1.5"
                       >
-                        Calculate Fee &amp; Apply
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>Visit School</span>
                       </button>
                       <button
                         type="button"
-                        onClick={() => onNavigate('contact')}
+                        onClick={() => onNavigate && onNavigate('campuses')}
                         className="py-2.5 px-4 bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold rounded-xl text-xs transition-colors border border-navy-700 text-center"
                       >
-                        Book Campus Visit
+                        Explore All 4 Campuses
                       </button>
                     </div>
                   </div>

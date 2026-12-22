@@ -21,6 +21,7 @@ export const AGA_DATA = {
     address: "11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (Haryana)",
     dharuheraAddress: "Hari Nagar, Dharuhera (Haryana)",
     rewariSec4Address: "Sector 4, Rewari (Haryana)",
+    visitingHours: "Monday – Saturday, 8:30 AM – 2:30 PM",
     principal: "Mr. Surender Singh (Principal / Director, RMS Group of Schools)",
     transportHighlight: "GPS Bus Facility Available on All Routes",
   },
@@ -29,11 +30,12 @@ export const AGA_DATA = {
     {
       id: "little-blossom",
       name: "RMS Little Blossom School",
-      location: "Sector 4, Rewari",
+      location: "Sector 4, Rewari, Haryana",
+      shortLocation: "Sector 4, Rewari",
       wingType: "Foundational & Early Years / Junior Wing",
       classes: "Playgroup, Nursery to Primary",
       highlightBadge: "Early Childhood & Talent Wing",
-      selectValue: "RMS Little Blossom School — Sector 4, Rewari",
+      mapsQuery: "RMS Little Blossom School Sector 4 Rewari Haryana",
       description:
         "Joyful foundational schooling building curiosity, phonics fluency, creative confidence, and stage presence through activity-led learning.",
       highlights: [
@@ -45,11 +47,12 @@ export const AGA_DATA = {
     {
       id: "public-school",
       name: "RMS Public School",
-      location: "Hari Nagar, Dharuhera",
+      location: "Hari Nagar, Dharuhera, Haryana",
+      shortLocation: "Hari Nagar, Dharuhera",
       wingType: "CBSE Affiliated • Affiliation No. 530672",
       classes: "Nursery to Class XII (All Streams)",
       highlightBadge: "CBSE Affiliation No. 530672",
-      selectValue: "RMS Public School — Hari Nagar, Dharuhera",
+      mapsQuery: "RMS Public School Hari Nagar Dharuhera Haryana",
       description:
         "Established CBSE institution known for strong board examination discipline, co-curricular achievements, and integrated coaching under one fee.",
       highlights: [
@@ -62,11 +65,11 @@ export const AGA_DATA = {
       id: "world-school",
       name: "RMS World School",
       location: "11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      shortLocation: "11th Milestone, Rewari-Shahjahanpur Road, Sulkha",
       wingType: "Day & Residential Campus • Nursery to XII",
       classes: "Nursery to Class XII (All Streams)",
       highlightBadge: "Hostel Facility Available",
-      selectValue:
-        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      mapsQuery: "RMS World School 11th Milestone Rewari Shahjahanpur Road Sulkha Rewari Haryana",
       description:
         "Flagship highway campus combining modern classrooms, dedicated residential hostel facilities, competitive exam integration, and co-curricular life.",
       highlights: [
@@ -78,11 +81,12 @@ export const AGA_DATA = {
     {
       id: "career-line",
       name: "RMS Career Line Coaching",
-      location: "Sector 4, Rewari",
+      location: "Sector 4, Rewari, Haryana",
+      shortLocation: "Sector 4, Rewari",
       wingType: "Dedicated Academic & Competitive Exam Coaching",
       classes: "Board, Foundation, NEET / JEE & Competitive Batches",
       highlightBadge: "School + Coaching Integrated",
-      selectValue: "RMS Career Line Coaching — Sector 4, Rewari",
+      mapsQuery: "RMS Career Line Coaching Sector 4 Rewari Haryana",
       description:
         "Focused academic mentoring, doubt clearing, and competitive exam coaching seamlessly integrated with RMS School education under a single fee.",
       highlights: [
@@ -96,39 +100,19 @@ export const AGA_DATA = {
   careers: {
     headline: "Highly Energetic & Well Experienced Faculty are Required",
     subheadline:
-      "Join RMS Group of Institutions shaping confident learners across Rewari, Sulkha & Dharuhera.",
+      "Join RMS Group of Institutions shaping confident learners across Rewari, Sulkha & Dharuhera. Visit our campus office for Walk-In Interviews.",
     interview: {
       date: "6th December 2026, Sunday",
       time: "09:30 AM – 03:30 PM",
       venue:
         "RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (Haryana)",
+      campusId: "world-school",
       note: "Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms",
       phones: [
         { label: "9728035202", href: "tel:+919728035202" },
         { label: "7988720175", href: "tel:+917988720175" },
       ],
     },
-    pgtSubjects: [
-      "Biology",
-      "Maths",
-      "Physics",
-      "Chemistry",
-      "Hindi",
-      "English",
-      "Accountancy",
-      "Business Studies",
-      "Economics",
-      "Political Science",
-      "Geography",
-    ],
-    supportRoles: [
-      "Sports Coach",
-      "Art & Craft Teacher",
-      "Music Teacher",
-      "Driver",
-      "Conductor",
-      "Peon",
-    ],
     positions: [
       {
         id: "coaching-faculty",
@@ -254,15 +238,14 @@ export const AGA_DATA = {
       badge: "Key USP • 2027-28",
       isNew: true,
       author: "Office of the Director (Mr. Surender Singh)",
-      preferredCampus:
-        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      campusId: "world-school",
       summary:
         "School + Coaching in a Single Fee! Admissions open for Session 2027-28 across Sulkha (Hostel Available), Dharuhera (CBSE Aff. 530672), Little Blossom & Career Line.",
       content: `
         <p class="mb-3">Dear Parents &amp; Guardians,</p>
-        <p class="mb-3">Guided by our core philosophy — <em>&ldquo;We prepare students for life, not just for tests&rdquo;</em> — <strong>RMS Group of Institutions</strong> invites admissions for Academic Session 2027-28 from <strong>Nursery to Class XII (All Streams)</strong> under our integrated model: <strong>&ldquo;अब स्कूल और कोचिंग एक ही फीस में&rdquo;</strong>.</p>
+        <p class="mb-3">Guided by our core philosophy — <em>&ldquo;We prepare students for life, not just for tests&rdquo;</em> — <strong>RMS Group of Institutions</strong> invites families to visit our campuses for Session 2027-28 admissions from <strong>Nursery to Class XII (All Streams)</strong> under our integrated model: <strong>&ldquo;अब स्कूल और कोचिंग एक ही फीस में&rdquo;</strong>.</p>
         <div class="bg-amber-50 border-l-4 border-amber-500 p-3 my-3 text-sm text-amber-900 rounded-r">
-          <strong>Admissions Open Across All 4 Campuses:</strong>
+          <strong>Visit Our 4 Campuses (Mon–Sat, 8:30 AM – 2:30 PM):</strong>
           <ul class="list-disc ml-5 mt-1 space-y-1">
             <li><strong>RMS Little Blossom School</strong> — Sector 4, Rewari (Foundational &amp; Junior Wing)</li>
             <li><strong>RMS Public School</strong> — Hari Nagar, Dharuhera (CBSE Affiliation No. 530672 | Nursery to XII)</li>
@@ -282,8 +265,7 @@ export const AGA_DATA = {
       badge: "100% Scholarship",
       isNew: true,
       author: "Mr. Surender Singh (Principal / Director)",
-      preferredCampus:
-        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      campusId: "world-school",
       summary:
         "Test scheduled on Sunday, 10 January 2027 at RMS World School, Sulkha. Up to 100% fee concession on basis of test. GPS bus available on all routes.",
       content: `
@@ -297,7 +279,7 @@ export const AGA_DATA = {
             <li><strong>Leadership:</strong> Conducted under the guidance of Mr. Surender Singh (Principal / Director, RMS School)</li>
           </ul>
         </div>
-        <p class="mb-3">Call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong> to register, or submit your form online.</p>
+        <p class="mb-3">Visit the campus admissions desk or call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> for test reporting details.</p>
       `,
     },
     {
@@ -306,38 +288,39 @@ export const AGA_DATA = {
         "Talent Hunt Program 2027 — 03 January 2027 at RMS Little Blossom School, Sector 4, Rewari",
       date: "12 Dec 2026",
       category: "Events",
-      badge: "Registration Open",
+      badge: "Event Notice",
       isNew: true,
       author: "Cultural & Talent Cell (Sec. 4, Rewari)",
-      preferredCampus: "RMS Little Blossom School — Sector 4, Rewari",
+      campusId: "little-blossom",
       summary:
         "Showcasing Singing, Dancing, Acting, Music, Painting, Public Speaking & More across Sub-Junior, Junior & Senior categories with prizes & certificates.",
       content: `
         <p class="mb-3">Dear Young Performers &amp; Parents,</p>
-        <p class="mb-3"><strong>RMS Little Blossom School, Sector 4, Rewari</strong> welcomes students to participate in the <strong>Talent Hunt Program 2027</strong> on <strong>Sunday, 03 January 2027</strong>.</p>
+        <p class="mb-3"><strong>RMS Little Blossom School, Sector 4, Rewari</strong> invites young talent to participate in the <strong>Talent Hunt Program 2027</strong> on <strong>Sunday, 03 January 2027</strong>.</p>
         <ul class="list-disc ml-5 mb-3 text-sm space-y-1">
           <li><strong>Categories:</strong> Sub-Junior, Junior &amp; Senior</li>
           <li><strong>Activities:</strong> Singing, Dancing, Acting, Music, Painting, Public Speaking &amp; More</li>
           <li><strong>Awards:</strong> Exciting Prizes &amp; Certificates for All Participants</li>
         </ul>
-        <p class="mb-3">Registration is currently open! Contact school office at <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong>.</p>
+        <p class="mb-3">Please visit our Sector 4, Rewari campus office (Mon–Sat, 8:30 AM – 2:30 PM) or call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> for participation details.</p>
       `,
     },
     {
       id: "CIR-2026-119",
       title:
-        "Faculty & Staff Recruitment: Coaching Faculty, PGT, TGT, PRT, Mother Teacher & Support Staff",
+        "Walk-In Faculty & Staff Recruitment (Sunday, 6th Dec 2026): Coaching, PGT, TGT, PRT, Mother Teacher & Staff",
       date: "24 Nov 2026",
       category: "Careers",
-      badge: "Recruitment",
+      badge: "Walk-In Interview",
       isNew: false,
       author: "HR & Management Cell",
+      campusId: "world-school",
       summary:
-        "Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms. Pre-register online for faculty interviews.",
+        "Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms. Walk in at RMS World School, Sulkha or visit campus office.",
       content: `
         <p class="mb-3">Dear Prospective Educators &amp; Staff,</p>
         <p class="mb-3"><strong>RMS Group of Institutions</strong> invites energetic and experienced candidates for Coaching Faculty, PGT (all streams), TGT &amp; Coordinator, PRT, Mother Teacher (LKG to 2nd Class), Sports Coach, Art &amp; Craft Teacher, Music Teacher, Driver, Conductor, and Peon.</p>
-        <p class="mb-3">Salary no bar for deserving candidates. Qualification strictly as per CBSE norms. Call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong>, or apply directly via our <strong>Careers</strong> tab.</p>
+        <p class="mb-3">Salary no bar for deserving candidates. Qualification strictly as per CBSE norms. Call <strong>+91 9728035202</strong> or <strong>+91 7988720175</strong>, or walk into our Sulkha campus office with your CV &amp; documents.</p>
       `,
     },
   ],
@@ -351,8 +334,7 @@ export const AGA_DATA = {
       fullDate: "Sunday, 10 January 2027",
       title: "Admission-cum-Scholarship Test 2027",
       campus: "RMS World School, 11th Milestone, Rewari-Shahjahanpur Road, Sulkha",
-      preferredCampus:
-        "RMS World School — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari",
+      campusId: "world-school",
       badge: "Up to 100% Fee Concession on Basis of Test",
       extras:
         "GPS Bus Available on All Routes • Under the leadership of Mr. Surender Singh",
@@ -369,14 +351,14 @@ export const AGA_DATA = {
       fullDate: "03 January 2027",
       title: "Talent Hunt Program 2027",
       campus: "RMS Little Blossom School, Sector 4, Rewari",
-      preferredCampus: "RMS Little Blossom School — Sector 4, Rewari",
+      campusId: "little-blossom",
       badge: "Exciting Prizes & Certificates for All Participants",
       extras:
         "Categories: Sub-Junior, Junior & Senior • Activities: Singing, Dancing, Acting, Music, Painting, Public Speaking & More",
       category: "Co-Curricular Event",
       image: "/images/talent-hunt-2027.jpg",
       description:
-        "Open talent showcase celebrating Singing, Dancing, Acting, Music, Painting, Public Speaking & More. Registration Open!",
+        "Open talent showcase celebrating Singing, Dancing, Acting, Music, Painting, Public Speaking & More. Visit School Office for details.",
     },
   ],
 
@@ -385,6 +367,7 @@ export const AGA_DATA = {
       id: "ach-mudit",
       studentName: "Mudit",
       campus: "RMS Public School, Hari Nagar, Dharuhera",
+      campusId: "public-school",
       achievement: "Winner — Consolation Prize at Bal Bhawan (Declamation Contest)",
       badge: "District Level Oratory Honour",
       image: "/images/mudit-achievement.jpg",
@@ -644,90 +627,18 @@ export const AGA_DATA = {
     },
   ],
 
-  erpDemoUser: {
-    username: "parent.demo@rmsworldschool.edu.in",
-    password: "demo2027",
-    student: {
-      name: "Mudit (Demo Profile)",
-      admissionNo: "RMS-530672-1402",
-      grade: "Grade VIII - Section A",
-      rollNo: "14",
-      house: "RMS Public School, Dharuhera",
-      bloodGroup: "O+ Positive",
-      busRoute: "GPS Bus Route 12 — Dharuhera / Rewari Corridor",
-      attendancePercent: 94.8,
-      presentDays: 146,
-      totalWorkingDays: 154,
-      gpa: "9.4 / 10.0 (Grade A1)",
-      classTeacher: "Senior CBSE Wing Coordinator",
-      avatar: "/images/mudit-achievement.jpg",
-    },
-    feeHistory: [
-      {
-        term: "Term 1 (Apr - Jun 2026)",
-        amount: "₹ 48,500",
-        status: "Paid",
-        receiptNo: "REC-2026-9102",
-        date: "10 Apr 2026",
-      },
-      {
-        term: "Term 2 (Jul - Sep 2026)",
-        amount: "₹ 48,500",
-        status: "Paid",
-        receiptNo: "REC-2026-9844",
-        date: "08 Jul 2026",
-      },
-      {
-        term: "Term 3 (Oct - Dec 2026)",
-        amount: "₹ 48,500",
-        status: "Paid",
-        receiptNo: "REC-2026-10492",
-        date: "05 Oct 2026",
-      },
-      {
-        term: "Term 4 (Jan - Mar 2027)",
-        amount: "₹ 48,500",
-        status: "Due on 15 Jan 2027",
-        receiptNo: "Pending",
-        date: "Due in 52 Days",
-      },
-    ],
-    grades: [
-      { subject: "English Language & Literature", midTerm: 92, max: 100, grade: "A1", teacher: "PGT English Faculty" },
-      { subject: "Mathematics & Analytical Thinking", midTerm: 96, max: 100, grade: "A1", teacher: "TGT Mathematics Faculty" },
-      { subject: "Science (Physics / Chemistry / Biology)", midTerm: 94, max: 100, grade: "A1", teacher: "Science & Coaching Faculty" },
-      { subject: "Social Sciences (Hist / Civ / Geo)", midTerm: 89, max: 100, grade: "A2", teacher: "Social Science Faculty" },
-      { subject: "Hindi Course-A", midTerm: 88, max: 100, grade: "A2", teacher: "Hindi Faculty" },
-      { subject: "Computer & Career Line Foundation", midTerm: 98, max: 100, grade: "A1", teacher: "RMS Coaching Mentors" },
-    ],
-    remarks: [
-      {
-        date: "14 Dec 2026",
-        author: "Office of the Principal (Mr. Surender Singh)",
-        tag: "Co-Curricular Achievement",
-        text: "Congratulations on winning the Consolation Prize at the Bal Bhawan Declamation Contest! Exemplary confidence and public speaking poise.",
-      },
-      {
-        date: "28 Nov 2026",
-        author: "Class Coordinator (RMS Public School, Dharuhera)",
-        tag: "Academic Excellence",
-        text: "Consistent excellence in both CBSE academics and integrated Career Line foundation sessions.",
-      },
-    ],
-  },
-
   botKnowledge: [
     {
-      keywords: ["campus", "branch", "branches", "school", "hostel", "little blossom", "dharuhera", "career line"],
-      question: "Which campuses & branches are under RMS Group?",
+      keywords: ["campus", "branch", "branches", "school", "hostel", "little blossom", "dharuhera", "career line", "visit", "address", "location", "tour"],
+      question: "Which campuses are open for school visits?",
       answer:
-        "<strong>RMS Group of Institutions operates 4 dedicated branches:</strong><br/>1. <strong>RMS Little Blossom School</strong> — Sector 4, Rewari (Foundational &amp; Junior Wing)<br/>2. <strong>RMS Public School</strong> — Hari Nagar, Dharuhera (CBSE Affiliation No. 530672 | Nursery to XII)<br/>3. <strong>RMS World School</strong> — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (<strong>Hostel Facility Available</strong> | Nursery to XII)<br/>4. <strong>RMS Career Line Coaching</strong> — Sector 4, Rewari (Dedicated Competitive &amp; Academic Coaching).",
+        "<strong>RMS Group Visiting Hours: Monday – Saturday, 8:30 AM – 2:30 PM.</strong><br/>1. <strong>RMS Little Blossom School</strong> — Sector 4, Rewari<br/>2. <strong>RMS Public School</strong> — Hari Nagar, Dharuhera (CBSE Aff. No. 530672)<br/>3. <strong>RMS World School</strong> — 11th Milestone, Rewari-Shahjahanpur Road, Sulkha, Rewari (<strong>Hostel Available</strong>)<br/>4. <strong>RMS Career Line Coaching</strong> — Sector 4, Rewari.<br/>Call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> or visit our campuses directly for admissions!",
     },
     {
       keywords: ["scholarship", "test", "10 january", "concession", "talent hunt", "03 january", "event"],
       question: "Tell me about the Scholarship Test & Talent Hunt 2027",
       answer:
-        "• <strong>Admission-cum-Scholarship Test 2027:</strong> Sunday, <strong>10 January 2027</strong> at RMS World School, Sulkha — <strong>Up to 100% Fee Concession</strong> on basis of test (GPS Bus available on all routes).<br/>• <strong>Talent Hunt Program 2027:</strong> <strong>03 January 2027</strong> at RMS Little Blossom School, Sec. 4, Rewari (Sub-Junior, Junior &amp; Senior categories).",
+        "• <strong>Admission-cum-Scholarship Test 2027:</strong> Sunday, <strong>10 January 2027</strong> at RMS World School, Sulkha — <strong>Up to 100% Fee Concession</strong> on basis of test (GPS Bus available on all routes).<br/>• <strong>Talent Hunt Program 2027:</strong> <strong>03 January 2027</strong> at RMS Little Blossom School, Sec. 4, Rewari (Sub-Junior, Junior &amp; Senior categories). Visit our campus office for details.",
     },
     {
       keywords: ["principal", "director", "head", "surender", "leadership"],
@@ -737,33 +648,33 @@ export const AGA_DATA = {
     },
     {
       keywords: ["career", "job", "vacancy", "faculty", "interview", "walk-in", "teacher", "recruit", "hiring"],
-      question: "What are the faculty walk-in interview details?",
+      question: "How do I attend the Faculty Walk-In Interview?",
       answer:
-        "<strong>RMS Group Faculty Recruitment:</strong><br/>• <strong>Openings:</strong> Coaching Faculty (All Subjects), PGT (Bio, Maths, Physics, Chem, Hindi, English, Acc, B.St, Eco, Pol. Sci, Geo), TGT &amp; Coordinator, PRT, Mother Teacher (LKG-2nd), Sports Coach, Art &amp; Craft, Music Teacher, Driver, Conductor &amp; Peon.<br/>• <strong>Note:</strong> Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms.<br/>Call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> or visit the <em>Careers</em> tab.",
+        "<strong>RMS Group Faculty Recruitment:</strong><br/>• <strong>Openings:</strong> Coaching Faculty (All Subjects), PGT (Bio, Maths, Physics, Chem, Hindi, English, Acc, B.St, Eco, Pol. Sci, Geo), TGT &amp; Coordinator, PRT, Mother Teacher (LKG-2nd), Sports Coach, Art &amp; Craft, Music Teacher, Driver, Conductor &amp; Peon.<br/>• <strong>Note:</strong> Salary No Bar for Deserving Candidates | Qualification as per CBSE Norms.<br/>Walk in with your CV at RMS World School, Sulkha or call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong>.",
     },
     {
-      keywords: ["fee", "fees", "coaching", "single fee", "cost", "structure", "installment", "एक ही फीस"],
+      keywords: ["fee", "fees", "coaching", "single fee", "cost", "structure", "installment", "एक ही फीस", "admission"],
       question: "What is the 'School + Coaching in a Single Fee' model?",
       answer:
-        "<strong>&ldquo;अब स्कूल और कोचिंग एक ही फीस में&rdquo;</strong> — At RMS Group of Institutions, CBSE board schooling and RMS Career Line competitive/foundation coaching are delivered seamlessly under one single fee structure. Fees are payable quarterly, with up to 100% concession available through our 10 Jan 2027 Scholarship Test.",
+        "<strong>&ldquo;अब स्कूल और कोचिंग एक ही फीस में&rdquo;</strong> — At RMS Group of Institutions, CBSE board schooling and RMS Career Line competitive/foundation coaching are delivered seamlessly under one single fee structure. Check indicative fee tables on this page and visit any campus office (Mon–Sat, 8:30 AM – 2:30 PM) to complete admission.",
     },
     {
       keywords: ["bus", "transport", "cab", "gps", "route", "van", "commute", "pickup"],
       question: "Is GPS bus transport available?",
       answer:
-        "Yes! <strong>GPS Bus Facility Available on All Routes</strong> covering Rewari, Sector 4, Sulkha, Dharuhera, Hari Nagar, Bawal, Shahjahanpur, and nearby corridors with trained drivers, conductors, and live GPS tracking.",
+        "Yes! <strong>GPS Bus Facility Available on All Routes</strong> covering Rewari, Sector 4, Sulkha, Dharuhera, Hari Nagar, Bawal, Shahjahanpur, and nearby corridors with trained drivers and conductors.",
     },
     {
       keywords: ["timing", "timings", "hours", "school time", "schedule", "open"],
-      question: "What are the school timings?",
+      question: "What are the school and visiting timings?",
       answer:
-        "• <strong>Pre-Primary (Nursery, LKG &amp; UKG):</strong> 08:30 AM to 12:45 PM<br/>• <strong>Classes I to XII (School + Integrated Coaching):</strong> 08:00 AM to 02:30 PM<br/>• <strong>Administrative Office:</strong> Mon - Sat, 08:00 AM to 04:00 PM.",
+        "• <strong>Pre-Primary (Nursery, LKG &amp; UKG):</strong> 08:30 AM to 12:45 PM<br/>• <strong>Classes I to XII (School + Integrated Coaching):</strong> 08:00 AM to 02:30 PM<br/>• <strong>Campus Visiting Hours (Office):</strong> Monday – Saturday, 08:30 AM to 02:30 PM.",
     },
     {
-      keywords: ["tour", "visit", "campus tour", "appointment", "address", "location"],
-      question: "How do I visit or contact RMS?",
+      keywords: ["video", "videos", "media", "gallery", "photo", "photos"],
+      question: "Where can I watch Campus Videos?",
       answer:
-        "Visit us at <strong>11th Milestone, Rewari-Shahjahanpur Road, Sulkha (Rewari)</strong>, <strong>Hari Nagar (Dharuhera)</strong>, or <strong>Sector 4 (Rewari)</strong>. Call <strong>+91 9728035202</strong> / <strong>+91 7988720175</strong> or book via our Contact tab.",
+        "Scroll up or click <strong>Media</strong> in the top menu to watch real campus videos and browse achievement posters &amp; campus photos cleanly inside our interactive lightboxes!",
     },
   ],
 };

@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import { AGA_DATA } from '@/data/academyData';
-import { MapPin, Calendar, ChevronRight, X, Printer, Maximize2, ArrowRight, Sparkles } from 'lucide-react';
+import { MapPin, Calendar, ChevronRight, X, Printer, Maximize2, Sparkles } from 'lucide-react';
 import { Emblem } from './Emblem';
 import { RevealOnScroll } from './RevealOnScroll';
 
-export function NoticeBoardEvents({ onEnquireEvent, onNavigate }) {
+export function NoticeBoardEvents({ onVisitCampus }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedNotice, setSelectedNotice] = useState(null);
   const [selectedEventPoster, setSelectedEventPoster] = useState(null);
@@ -29,17 +29,16 @@ export function NoticeBoardEvents({ onEnquireEvent, onNavigate }) {
     return () => window.removeEventListener('keydown', handleEsc);
   }, []);
 
-  const handleRegisterEvent = (eventItem) => {
+  const handleVisitForEvent = (campusId) => {
     setSelectedEventPoster(null);
-    if (onEnquireEvent) {
-      onEnquireEvent(eventItem.preferredCampus, eventItem.title);
-    } else if (onNavigate) {
-      onNavigate('admissions');
+    setSelectedNotice(null);
+    if (onVisitCampus) {
+      onVisitCampus(campusId);
     }
   };
 
   return (
-    <section className="py-16 lg:py-24 bg-slate-50 border-t border-slate-200">
+    <section id="events" className="py-16 lg:py-24 bg-slate-50 border-t border-slate-200 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* LEFT: LIVE NOTICE BOARD & CIRCULARS */}
@@ -97,7 +96,7 @@ export function NoticeBoardEvents({ onEnquireEvent, onNavigate }) {
                               ? 'bg-gold-500 text-navy-950 font-extrabold'
                               : notice.badge.includes('Scholarship')
                               ? 'bg-emerald-100 text-emerald-800'
-                              : notice.badge.includes('Registration')
+                              : notice.badge.includes('Event')
                               ? 'bg-purple-100 text-purple-800'
                               : 'bg-navy-100 text-navy-800'
                           }`}
@@ -169,7 +168,7 @@ export function NoticeBoardEvents({ onEnquireEvent, onNavigate }) {
                       </span>
                     </div>
 
-                    {/* Event Info & Register CTA */}
+                    {/* Event Info & Visit School CTA */}
                     <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -202,11 +201,11 @@ export function NoticeBoardEvents({ onEnquireEvent, onNavigate }) {
                       <div className="pt-2 border-t border-slate-100 flex items-center gap-2 flex-wrap">
                         <button
                           type="button"
-                          onClick={() => handleRegisterEvent(event)}
+                          onClick={() => handleVisitForEvent(event.campusId)}
                           className="flex-1 py-2 px-3.5 bg-navy-800 hover:bg-gold-500 text-white hover:text-navy-950 font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                         >
-                          <span>Register / Enquire</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>Visit School</span>
                         </button>
                         <button
                           type="button"
@@ -302,19 +301,14 @@ export function NoticeBoardEvents({ onEnquireEvent, onNavigate }) {
                 Print Notice
               </button>
               <div className="flex items-center gap-2">
-                {selectedNotice.preferredCampus && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const campus = selectedNotice.preferredCampus;
-                      setSelectedNotice(null);
-                      if (onEnquireEvent) onEnquireEvent(campus, selectedNotice.title);
-                    }}
-                    className="px-4 py-2 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-lg text-xs transition-colors"
-                  >
-                    Enquire Now
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => handleVisitForEvent(selectedNotice.campusId || 'world-school')}
+                  className="px-4 py-2 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-lg text-xs transition-colors flex items-center gap-1.5"
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Visit School</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => setSelectedNotice(null)}
@@ -368,11 +362,11 @@ export function NoticeBoardEvents({ onEnquireEvent, onNavigate }) {
 
               <button
                 type="button"
-                onClick={() => handleRegisterEvent(selectedEventPoster)}
+                onClick={() => handleVisitForEvent(selectedEventPoster.campusId)}
                 className="w-full sm:w-auto px-5 py-2.5 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5 flex-shrink-0"
               >
-                <span>Register / Enquire</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <MapPin className="w-3.5 h-3.5" />
+                <span>Visit School</span>
               </button>
             </div>
           </div>

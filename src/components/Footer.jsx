@@ -1,22 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Emblem } from './Emblem';
 import { AGA_DATA } from '@/data/academyData';
-import { useToast } from '@/context/ToastContext';
-import { ExternalLink, MapPin, Phone, Bus } from 'lucide-react';
+import { ExternalLink, MapPin, Phone, Bus, Clock, MessageCircle } from 'lucide-react';
 
-export function Footer({ onNavigate, onOpenErpModal }) {
-  const { showToast } = useToast();
-  const [email, setEmail] = useState('');
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!email) return;
-    setEmail('');
-    showToast('Thank you for subscribing to RMS Group Circulars & Scholarship alerts!', 'success');
-  };
-
+export function Footer({ onNavigate, onVisitCampus }) {
   return (
     <footer className="bg-navy-950 text-white border-t border-navy-800 mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -46,31 +35,31 @@ export function Footer({ onNavigate, onOpenErpModal }) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-sm font-bold text-gold-400 font-heading uppercase tracking-wider">Quick Navigation</h3>
+            <h3 className="text-sm font-bold text-gold-400 font-heading uppercase tracking-wider">Quick Sections</h3>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
-                <button type="button" onClick={() => onNavigate('home')} className="hover:text-gold-400 transition-colors">
+                <button type="button" onClick={() => onNavigate('top')} className="hover:text-gold-400 transition-colors">
                   Home
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('about')} className="hover:text-gold-400 transition-colors">
-                  Leadership &amp; About Us
+                  Leadership (Mr. Surender Singh)
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate('campuses')} className="hover:text-gold-400 transition-colors">
+                  Our 4 Campuses &amp; Fee Guide
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => onNavigate('academics')} className="hover:text-gold-400 transition-colors">
-                  Curriculum (School + Coaching)
+                  Academics (School + Coaching)
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('admissions')} className="hover:text-gold-400 transition-colors">
-                  Admissions 2027-28 (Nursery–XII)
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => onNavigate('gallery')} className="hover:text-gold-400 transition-colors">
-                  Events &amp; Achievements Gallery
+                <button type="button" onClick={() => onNavigate('media')} className="hover:text-gold-400 transition-colors">
+                  Campus Videos &amp; Photo Gallery
                 </button>
               </li>
               <li>
@@ -79,12 +68,7 @@ export function Footer({ onNavigate, onOpenErpModal }) {
                   onClick={() => onNavigate('careers')}
                   className="hover:text-gold-400 transition-colors font-semibold text-gold-300"
                 >
-                  Careers &amp; Faculty Recruitment
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => onNavigate('contact')} className="hover:text-gold-400 transition-colors">
-                  Contact &amp; Campus Visit
+                  Careers &amp; Walk-In Interview
                 </button>
               </li>
             </ul>
@@ -104,48 +88,69 @@ export function Footer({ onNavigate, onOpenErpModal }) {
                 </button>
               </li>
               <li>
-                <button type="button" onClick={onOpenErpModal} className="text-left hover:text-gold-400 transition-colors">
-                  Parent ERP Portal Login
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => onNavigate('admissions')} className="hover:text-gold-400 transition-colors">
+                <button type="button" onClick={() => onNavigate('events')} className="hover:text-gold-400 transition-colors">
                   Scholarship Test — 10 Jan 2027
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('admissions')} className="hover:text-gold-400 transition-colors">
+                <button type="button" onClick={() => onNavigate('events')} className="hover:text-gold-400 transition-colors">
                   Talent Hunt Program — 03 Jan 2027
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('contact')} className="hover:text-gold-400 transition-colors">
-                  Hostel &amp; GPS Transport Desk
+                <button
+                  type="button"
+                  onClick={() => onVisitCampus && onVisitCampus('world-school')}
+                  className="hover:text-gold-400 transition-colors"
+                >
+                  Hostel Facility — RMS World School (Sulkha)
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('visit')}
+                  className="hover:text-gold-400 transition-colors"
+                >
+                  Visit Our Campuses &amp; Directions
                 </button>
               </li>
             </ul>
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-sm font-bold text-gold-400 font-heading uppercase tracking-wider">Updates &amp; Helplines</h3>
-            <p className="text-xs text-slate-400">Subscribe for scholarship dates, circulars &amp; admission updates.</p>
-            <form onSubmit={handleSubscribe} className="space-y-2">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter parent email address"
-                className="w-full px-3 py-2 bg-navy-900 border border-navy-700 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-400"
-              />
-              <button
-                type="submit"
-                className="w-full py-2 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-lg text-xs transition-colors"
-              >
-                Subscribe to Circulars
-              </button>
-            </form>
-            <div className="pt-2 space-y-1 text-[11px] text-slate-300">
+            <h3 className="text-sm font-bold text-gold-400 font-heading uppercase tracking-wider">Visit School Desk</h3>
+            <div className="p-3 rounded-xl bg-navy-900 border border-navy-800 space-y-2 text-xs">
+              <div className="flex items-center gap-2 text-gold-300 font-bold">
+                <Clock className="w-4 h-4 flex-shrink-0" />
+                <span>{AGA_DATA.school.visitingHours}</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Visit any branch office directly for Nursery–XII admission counseling &amp; walk-in faculty interviews.
+              </p>
+              <div className="pt-1 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('visit')}
+                  className="w-full py-2 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Visit School &amp; Get Directions</span>
+                </button>
+                <a
+                  href={`https://wa.me/919728035202?text=${encodeURIComponent(
+                    'Namaste! I would like to enquire about visiting RMS School.'
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>WhatsApp Inquiry</span>
+                </a>
+              </div>
+            </div>
+            <div className="pt-1 space-y-1 text-[11px] text-slate-300">
               <a href="tel:+919728035202" className="flex items-center gap-1.5 hover:text-gold-400">
                 <Phone className="w-3.5 h-3.5 text-gold-400" />
                 <span>Helpline 1: <strong className="text-white">{AGA_DATA.school.phone}</strong></span>
@@ -165,8 +170,8 @@ export function Footer({ onNavigate, onOpenErpModal }) {
               CBSE Norms Compliant
             </button>
             <span>•</span>
-            <button type="button" onClick={() => onNavigate('contact')} className="hover:text-slate-400">
-              Admissions Office
+            <button type="button" onClick={() => onNavigate('visit')} className="hover:text-slate-400">
+              Visit Our Campuses
             </button>
           </div>
         </div>

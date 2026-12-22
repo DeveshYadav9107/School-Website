@@ -3,9 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import { AGA_DATA } from '@/data/academyData';
 import { RevealOnScroll } from './RevealOnScroll';
-import { Award, Maximize2, X, ArrowRight, Quote, CheckCircle2 } from 'lucide-react';
+import { Award, Maximize2, X, ArrowRight, Quote, CheckCircle2, MapPin } from 'lucide-react';
 
-export function StudentAchievements({ onNavigate }) {
+export function StudentAchievements({ onNavigate, onVisitCampus }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const spotlight = AGA_DATA.achievements[0];
 
@@ -105,18 +105,19 @@ export function StudentAchievements({ onNavigate }) {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="button"
-                  onClick={() => onNavigate('gallery')}
+                  onClick={() => onNavigate && onNavigate('media')}
                   className="px-5 py-2.5 bg-navy-800 hover:bg-gold-500 text-white hover:text-navy-950 font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-sm"
                 >
-                  <span>View All Achievements in Gallery</span>
+                  <span>Explore Campus Media</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('admissions')}
-                  className="px-5 py-2.5 bg-white hover:bg-slate-100 text-navy-800 border border-slate-300 font-bold rounded-xl text-xs transition-colors"
+                  onClick={() => onVisitCampus && onVisitCampus('public-school')}
+                  className="px-5 py-2.5 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-sm"
                 >
-                  Apply for Admissions 2027-28
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>Visit School (Dharuhera)</span>
                 </button>
               </div>
             </div>

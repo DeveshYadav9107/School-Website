@@ -3,9 +3,9 @@
 import React from 'react';
 import { AGA_DATA } from '@/data/academyData';
 import { RevealOnScroll } from './RevealOnScroll';
-import { MapPin, ArrowRight, CheckCircle2, Bus, Home, Award, BookOpen } from 'lucide-react';
+import { MapPin, Bus, Home, Award, BookOpen, CheckCircle2 } from 'lucide-react';
 
-export function CampusBranches({ onApplyToCampus }) {
+export function CampusBranches({ onVisitCampus }) {
   const campusIcons = {
     'little-blossom': <BookOpen className="w-6 h-6 text-gold-400" />,
     'public-school': <Award className="w-6 h-6 text-gold-400" />,
@@ -14,7 +14,7 @@ export function CampusBranches({ onApplyToCampus }) {
   };
 
   return (
-    <section id="campuses-section" className="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <section id="campuses" className="py-16 lg:py-24 bg-white border-b border-slate-200 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <RevealOnScroll variant="fade-up">
           <div className="text-center max-w-3xl mx-auto space-y-3">
@@ -31,7 +31,7 @@ export function CampusBranches({ onApplyToCampus }) {
               Our Campuses &amp; Branches
             </h2>
             <p className="text-slate-600 text-sm sm:text-base">
-              Choose the campus closest to your family across Rewari, Dharuhera &amp; Sulkha. Click <strong>Apply to This Campus</strong> to pre-select your branch directly in the admission form.
+              Explore our 4 educational campuses across Rewari, Dharuhera &amp; Sulkha. Click <strong>Visit School</strong> on any branch for directions, visiting hours &amp; direct phone contact.
             </p>
           </div>
         </RevealOnScroll>
@@ -91,7 +91,7 @@ export function CampusBranches({ onApplyToCampus }) {
                       }`}
                     >
                       <MapPin className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 text-gold-500" />
-                      <span>{campus.location}</span>
+                      <span>{campus.shortLocation}</span>
                     </div>
 
                     <p
@@ -124,15 +124,15 @@ export function CampusBranches({ onApplyToCampus }) {
                   >
                     <button
                       type="button"
-                      onClick={() => onApplyToCampus && onApplyToCampus(campus.selectValue)}
+                      onClick={() => onVisitCampus && onVisitCampus(campus.id)}
                       className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm ${
                         isHostel
                           ? 'bg-gold-500 hover:bg-gold-600 text-navy-950'
                           : 'bg-navy-800 hover:bg-gold-500 text-white hover:text-navy-950'
                       }`}
                     >
-                      <span>Apply to This Campus</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>Visit School</span>
                     </button>
                   </div>
                 </div>
